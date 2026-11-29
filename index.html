@@ -209,6 +209,17 @@ main{padding-top:3.6rem!important}
 #recOv.live .recTx{font-size:1.1rem;min-height:2.4rem}
 #recPg span.w{color:transparent;cursor:default;background:none!important;transition:color .25s}
 #recPg span.w.on{color:var(--tx)}#recPg span.w.fix{color:var(--au)}#recPg span.w.bad{color:var(--er);text-decoration:underline}
+.examH{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.2rem;margin-bottom:1rem;border-radius:20px;border:1px solid var(--au);background:linear-gradient(135deg,rgba(236,188,88,.14),rgba(63,193,176,.1))}
+.examH img{width:48px;height:48px;border-radius:12px}
+.stp{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;margin-inline-end:.5rem;border-radius:50%;background:var(--au);color:#2a1e03;font-size:.95rem}
+.exRules{margin:.2rem 0 1rem;padding-inline-start:1.2rem;line-height:2}
+#recSt,#recBar{display:none}#recOv.live #recSt{display:block}#recOv.live #recBar{display:block;width:min(860px,92vw);flex:none}
+#recPg .rpT{text-align:center;color:var(--au);margin:.4rem 0}#recPg .bsm{font-size:calc(var(--qf,30px)*.95)}#recPg .rpH{text-align:center;margin:.6rem 0 1rem}
+@media(max-width:800px){
+ #bnav{transform:translateY(110%);transition:transform .3s}#bnav.show{transform:none}
+ #abar{bottom:1rem}#aud{bottom:1rem}body.atEnd #abar,body.atEnd #aud{bottom:4.8rem}
+ main{padding-bottom:2rem!important}
+}
 </style>
 </head>
 <body>
@@ -1205,6 +1216,7 @@ onAuthStateChanged(auth,u=>{if(u)setTimeout(loadDash,1500)});
   set3(h.value);['kdD','kdM','kdY'].forEach(id=>$(id).addEventListener('change',sync));sync()})();
 
 /* ---------- صفحات جديدة: أسماء الله الحسنى + المناسبات الإسلامية ---------- */
+const placeFirst=(b,g)=>{const t=[...document.querySelectorAll('#nav .grp')].find(x=>x.textContent.trim()===g);t?t.after(b):$('out').before(b)};
 const place=(b,g)=>{const t=[...document.querySelectorAll('#nav .grp')].find(x=>x.textContent.trim()===g);if(!t){$('out').before(b);return}let e=t;while(e.nextElementSibling&&e.nextElementSibling.tagName==='BUTTON'&&e.nextElementSibling.id!=='out')e=e.nextElementSibling;e.after(b)};
 const NEWP=[['asma','أسماء الله الحسنى','القرآن والعلم','M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z'],['events','المناسبات الإسلامية','الرئيسي','M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M12 13l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L9 15.3l2-.3z']];
 NEWP.forEach(p=>{const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(p[3])+p[1];place(b,p[2]);$('tiles').insertAdjacentHTML('beforeend',`<button data-p="${p[0]}">${ic(p[3])}${p[1]}</button>`)});
@@ -1220,7 +1232,7 @@ function drawEv(){const l=EV.map(e=>({e,n:nextEv(e[1],e[2])})).filter(x=>x.n).so
   $('evB').innerHTML=l.map(x=>`<div class="card"><b>${x.e[0]}</b><div class="mu">${x.n.d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div><div class="big">${x.n.i===0?'اليوم':'بعد '+ar(x.n.i)+' يوم'}</div></div>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='asma')setTimeout(()=>drawAs(''),0);if(b.dataset.p==='events')setTimeout(drawEv,0)});
 
-/* ---------- اختبار الحفظ ---------- */
+/* ---------- اختبار الحفظ: اقرأ وأنا أصحّحك ---------- */
 const nv=id=>parseInt($(id).value,10)||0;
 const plainAr=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A\s]/g,'').replace(/\s+/g,' ').trim();
 async function getSurah(n){
@@ -1236,105 +1248,68 @@ const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;
 const skel=w=>w.replace(/[اوي]/g,'');
 const near=(a,b)=>{if(a===b)return true;const m=Math.max(a.length,b.length);if(m>=3&&lev(a,b)<=Math.round(m*.4))return true;const x=skel(a);return x.length>=2&&x===skel(b)};
 const merge=a0=>{const o=[];let b='';for(const x of a0){if(LN[x])b+=LN[x];else{if(b){o.push(b);b=''}o.push(x)}}if(b)o.push(b);return o};
-function score(typed,exp){
-  const e0=plainAr(exp).split(' ').filter(Boolean),mq=e0.every(x=>MQ.test(x))&&e0.join('').length<=8;
-  let a0=plainAr(typed).split(' ').filter(Boolean);if(mq)a0=merge(a0);
-  const a=a0.map(phon),e=e0.map(phon);if(!a.length||!e.length)return 0;
-  const d=Array.from({length:a.length+1},()=>Array(e.length+1).fill(0));
-  for(let i=1;i<=a.length;i++)for(let j=1;j<=e.length;j++)d[i][j]=near(a[i-1],e[j-1])?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
-  const A=a.join(''),E=e.join('');
-  return Math.max(d[a.length][e.length]/Math.max(a.length,e.length),1-lev(A,E)/Math.max(A.length,E.length))}
+const TA=['اعوذ','بالله','من','الشيطان','الرجيم'].map(phon),BS=['بسم','الله','الرحمن','الرحيم'].map(phon);
+function stripPre(p,skipBs){let i=0;const eat=a=>{let j=0;while(j<a.length&&i+j<p.length&&near(p[i+j],a[j]))j++;if(j>0&&j>=a.length-1)i+=j};eat(TA);if(!skipBs)eat(BS);return p.slice(i)}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 const NMS=()=>[...$('hS').options].map(o=>o.textContent.replace(/^[^.]*\.\s*/,''));
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wrd=t=>t.split(' ').filter(w=>plainAr(w));
-const pw=t=>wrd(t).map(w=>phon(plainAr(w)));
-const K=5;
-function pick(ay,from,to,cnt){
-  const pre=ay.map(a=>pw(a).slice(0,K).join(' ')),c={};pre.forEach(p=>c[p]=(c[p]||0)+1);
-  const ok=[];for(let i=from;i<=to;i++)if(c[pre[i-1]]===1&&pw(ay[i-1]).length>=K+2)ok.push(i);
-  return shuffle(ok).slice(0,cnt)}
 
-/* ---- شاشة التسجيل الصوتي (دائرة سَكينة) ---- */
+/* ---- شاشة الاختبار الكاملة ---- */
 const ro=document.createElement('div');ro.id='recOv';ro.className='hide';
-ro.innerHTML=`<div class="recC" id="recC"><img src="icon-180.png" alt=""></div><div class="recTx" id="recTx"></div><div id="recPg" class="quran"></div><div class="row" style="justify-content:center;position:relative;z-index:2"><button id="recResume" class="gold hide">تابع من هنا</button><button id="recStop">إيقاف وتحقق</button><button id="recCancel" class="alt">إغلاق</button></div><div id="recBot"></div>`;
+ro.innerHTML=`<div class="recC" id="recC"><img src="icon-180.png" alt=""></div><div id="recSt" class="mu"></div><div class="bar" id="recBar"><i id="recPi" style="width:0"></i></div><div class="recTx" id="recTx"></div><div id="recPg" class="quran"></div><div class="row" style="justify-content:center;position:relative;z-index:2"><button id="recResume" class="gold hide">تابع من هنا</button><button id="recStop">إنهاء وتصحيح</button><button id="recCancel" class="alt">إغلاق</button></div><div id="recBot"></div>`;
 document.body.appendChild(ro);
-let acc='',rcur='',ralts=[],recStop=false,recCancel=false,recT=null,L={};
+let acc='',rcur='',recStop=false,recCancel=false,recT=null,L={},LV=null,tmr=null;
 const talk=()=>{$('recC').classList.add('talk');ro.classList.add('talking');clearTimeout(recT);recT=setTimeout(()=>{$('recC').classList.remove('talk');ro.classList.remove('talking')},1400)};
-const recClose=()=>{ro.classList.add('hide');ro.classList.remove('live','talking');$('recC').classList.remove('talk');$('recResume').classList.add('hide');$('recStop').classList.remove('hide')};
+const recClose=()=>{clearInterval(tmr);ro.classList.add('hide');ro.classList.remove('live','talking');$('recC').classList.remove('talk');$('recResume').classList.add('hide');$('recStop').classList.remove('hide');document.body.style.overflow=''};
 function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=220;o.type='square';g.gain.value=.15;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.35)}catch(e){}try{navigator.vibrate&&navigator.vibrate([150,60,150])}catch(e){}}
 function startRec(){rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=false;
   rec.maxAlternatives=5;rec.onspeechstart=talk;rec.onsoundstart=talk;rec.onaudiostart=talk;
-  rec.onresult=e=>{const R=[...e.results];ralts=[0,1,2,3,4].map(j=>(acc+' '+R.map(r=>(r[j]||r[0]).transcript).join(' ')).trim());rcur=ralts[0];talk();if(L.onText)L.onText(ralts,R[R.length-1].isFinal);else $('recTx').textContent=rcur};
+  rec.onresult=e=>{const R=[...e.results],alts=[0,1,2,3,4].map(j=>(acc+' '+R.map(r=>(r[j]||r[0]).transcript).join(' ')).trim());rcur=alts[0];talk();liveText(alts,R[R.length-1].isFinal)};
   rec.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;recStop=true;toast('تعذّر التسجيل، تأكد من إذن الميكروفون',1)};
-  rec.onend=()=>{rec=null;if(!recStop&&!recCancel&&!(L.keep&&L.keep())){acc=rcur;try{startRec();return}catch(e){}}
-    if(L.keep&&L.keep())return;recClose();if(recCancel)return;L.onEnd&&L.onEnd(rcur)};
+  rec.onend=()=>{rec=null;if(!recStop&&!recCancel&&LV.err==null){acc=rcur;try{startRec();return}catch(e){}}
+    if(LV.err!=null)return;recClose();if(recCancel)return;liveEnd()};
   rec.start()}
-function listen(o){L=o;acc='';rcur='';recStop=false;recCancel=false;$('recTx').textContent=o.hint||'تحدّث الآن…';ro.classList.remove('hide');try{startRec()}catch(e){recClose()}}
-$('recStop').onclick=()=>{recStop=true;if(rec)rec.stop()};
-$('recCancel').onclick=()=>{recCancel=true;recStop=true;if(rec)rec.abort();else recClose()};
+$('recStop').onclick=()=>{recStop=true;if(rec)rec.stop();else{recClose();liveEnd()}};
+$('recCancel').onclick=()=>{recCancel=true;recStop=true;const err=LV&&LV.err!=null;if(rec)rec.abort();else recClose();if(err)liveEnd()};
 
-mk('htest',`<h2>اختبار الحفظ</h2>
-<div class="card"><h3>اختر نوع الاختبار</h3><div class="row" id="htTypes"><button data-ty="complete">أكمل الآية</button><button class="alt" data-ty="surah">في أي سورة؟</button><button class="alt" data-ty="live">اقرأ وأنا أصحّحك</button></div><p class="mu" id="htTyD" style="margin:.7rem 0 0"></p></div>
-<div class="card"><div class="grid"><label>السورة<select id="htS"></select></label><label>من الآية<input id="htF" class="num" inputmode="numeric"></label><label>إلى الآية<input id="htT" class="num" inputmode="numeric"></label>
-<label class="hide">نطاق السور<select id="htR"><option value="78-114">جزء عمّ</option><option value="67-77">الجزء التاسع والعشرون</option><option value="1-114">القرآن كله</option></select></label></div><button id="htGo">بدء الاختبار</button></div>
-<div class="card hide" id="htRun"><div class="mu" id="htCue"></div><h3 id="htQ"></h3><div class="qtxt" id="htP"></div><div class="row" id="htOpt" style="margin:.6rem 0"></div>
-<div class="row"><button id="htRec">تسجيل بالصوت</button><button id="htShow" class="alt">إظهار الإجابة</button><button id="htNext" class="gold hide">التالي</button></div><div id="htRes" style="margin-top:.8rem"></div></div>
-<div class="card hide" id="htDone"></div><h3>آخر اختباراتي</h3><div id="htHist"></div>`);
-const TYD={complete:'يظهر لك أول ٥ كلمات من آية تُختار عشوائيًا من النطاق (بدون آيات تتشابه بدايتها)، وتكمل الباقي بصوتك. التصحيح تقريبي.',surah:'تظهر بداية آية وتقول بصوتك في أي سورة هي، أو تختار من الأسماء.',live:'اقرأ من حفظك بصوتك، وإذا أخطأت يوقفك التطبيق فورًا ويعرض لك الصواب لتكمل.'};
-const TYL={complete:'أكمل الآية',surah:'في أي سورة',live:'مراجعة مباشرة'};
-let TY='complete',Q=null,LV=null;
-function setTy(t){TY=t;$$('#htTypes button').forEach(b=>b.classList.toggle('alt',b.dataset.ty!==t));$('htTyD').textContent=TYD[t]+(SR?'':' (التسجيل الصوتي غير مدعوم في متصفحك).');
-  $('htR').closest('label').classList.toggle('hide',t!=='surah');['htS','htF','htT'].forEach(id=>$(id).closest('label').classList.toggle('hide',t==='surah'))}
-$$('#htTypes button').forEach(b=>b.onclick=()=>{setTy(b.dataset.ty);$('htRun').classList.add('hide');$('htDone').classList.add('hide')});
-if(!SR){$('htRec').classList.add('hide');$('htTypes').querySelector('[data-ty="live"]').classList.add('hide')}
+/* ---- صفحة الاختبار ---- */
+mk('htest',`<div class="examH"><img src="icon-48.png" alt=""><div><h2 style="margin:0">اختبار الحفظ</h2><div class="mu">اقرأ من حفظك بصوتك، وسنوقفك فورًا عند أي خطأ ونعرض لك الصواب</div></div></div>
+<div class="card hide" id="htDone"></div>
+<div class="card"><h3><span class="stp">١</span> اختر السورة</h3><input id="htSF" placeholder="ابحث عن سورة بالاسم أو الرقم…"><div class="plist" id="htSL"></div><div class="mu" id="htSel" style="margin-top:.5rem">لم تُختر سورة بعد</div></div>
+<div class="card"><h3><span class="stp">٢</span> حدّد نطاق الآيات</h3><div class="grid"><label>من الآية<input id="htF" class="num" inputmode="numeric"></label><label>إلى الآية<input id="htT" class="num" inputmode="numeric"></label></div><div class="mu">اترك الحقلين فارغين لاختبار السورة كاملة.</div></div>
+<div class="card"><h3><span class="stp">٣</span> تعليمات الاختبار</h3><ul class="exRules"><li>تفتح صفحة كاملة بها اسم السورة والاستعاذة والبسملة، وآياتها مخفية وأرقامها ظاهرة.</li><li>ابدأ القراءة بصوتك، وكل كلمة صحيحة تظهر في مكانها.</li><li>عند الخطأ يتوقف الاختبار فورًا وتظهر الكلمة الصحيحة، ثم تتابع من الآية التالية.</li><li>التصحيح تقريبي لتحمّل أخطاء التعرف على الصوت.</li></ul><button id="htGo">بدء الاختبار</button></div>
+<h3>اختباراتي</h3><div id="htHist"></div>`);
+let HN=0;
+function drawSL(q){const N=NMS();$('htSL').innerHTML=N.map((n,i)=>({n,i:i+1})).filter(x=>!q||x.n.includes(q)||String(x.i)===q).map(x=>`<button data-s="${x.i}" class="${x.i===HN?'on':''}">${ar(x.i)}. ${x.n}</button>`).join('')||'<span class="mu">لا توجد نتيجة</span>';
+  $$('#htSL [data-s]').forEach(b=>b.onclick=()=>pickS(+b.dataset.s))}
+async function pickS(n){HN=n;drawSL($('htSF').value.trim());$('htSel').textContent='جارٍ التحميل…';
+  try{const ay=await getSurah(n);if(HN!==n)return;$('htSel').innerHTML=`السورة المختارة: <b>${NMS()[n-1]}</b> — ${ar(ay.length)} آية`;$('htF').value='';$('htT').value='';$('htF').placeholder='١';$('htT').placeholder=ar(ay.length)}
+  catch(e){$('htSel').textContent='تعذّر تحميل السورة، تحقق من الاتصال'}}
+$('htSF').oninput=e=>drawSL(e.target.value.trim());
 async function drawHist(){let v={};try{v=(await get(R('hifzTests'))).val()||{}}catch(e){}
   const nm=n=>NMS()[n-1]||'';
-  $('htHist').innerHTML=Object.keys(v).sort().reverse().slice(0,6).map(k=>{const x=v[k];return `<div class="card"><b>${TYL[x.ty||'complete']}</b>${x.s?` <span class="mu">سورة ${nm(x.s)} (${ar(x.f)}–${ar(x.t)})</span>`:''}<div class="big">${ar(x.p)}٪</div><div class="mu">${new Date(+k).toLocaleDateString('ar',{day:'numeric',month:'long',year:'numeric'})}</div></div>`}).join('')||'<p class="mu">لم تجرِ اختبارًا بعد.</p>'}
-function openHt(){if(!$('htS').options.length)$('htS').innerHTML=$('hS').innerHTML;setTy(TY);$('htRun').classList.add('hide');$('htDone').classList.add('hide');drawHist()}
-async function save(p,x){try{await set(R('hifzTests',String(Date.now())),{ty:TY,p,...x})}catch(e){toast('تعذّر حفظ النتيجة',1)}drawHist()}
-function summary(p,txt,x){$('htRun').classList.add('hide');$('htDone').classList.remove('hide');$('htDone').innerHTML=`<h3>انتهى الاختبار</h3><div class="big">${ar(p)}٪</div><p class="mu">${txt}</p><button id="htAgain">اختبار جديد</button>`;$('htAgain').onclick=openHt;save(p,x)}
-$('htGo').onclick=async()=>{
-  try{
-    if(TY==='surah'){const [a,b]=$('htR').value.split('-').map(Number),names=NMS(),items=[],used=new Set();let tries=0;
-      $('htGo').disabled=true;
-      while(items.length<5&&tries++<25){const n=a+Math.floor(Math.random()*(b-a+1));if(used.has(n))continue;const ay=await getSurah(n),ids=pick(ay,1,ay.length,1);if(!ids.length)continue;used.add(n);
-        const i=ids[0],pool=shuffle(names.slice(a-1,b).filter((_,k)=>a+k!==n)).slice(0,3);
-        items.push({n,a:i,name:names[n-1],pre:wrd(ay[i-1]).slice(0,6).join(' '),full:ay[i-1],opts:shuffle([names[n-1],...pool])})}
-      $('htGo').disabled=false;if(!items.length)return toast('تعذّر تجهيز الأسئلة',1);
-      Q={type:'surah',items,i:0,sc:[],n:0,f:0,t:0};$('htDone').classList.add('hide');$('htRun').classList.remove('hide');showQ();return}
-    const n=+$('htS').value,ay=await getSurah(n),f=nv('htF')||1,t=nv('htT')||ay.length;
-    if(f<1||t<f||t>ay.length)return toast(`اكتب أرقام آيات بين 1 و${ay.length}`,1);
-    if(TY==='complete'){const ids=pick(ay,f,t,5);if(!ids.length)return toast('لا توجد آيات مناسبة في هذا النطاق، وسّع النطاق',1);
-      const items=ids.map(i=>{const w=wrd(ay[i-1]);return {n,a:i,pre:w.slice(0,K).join(' '),rest:w.slice(K).join(' ')}});
-      Q={type:'complete',items,i:0,sc:[],n,f,t};$('htDone').classList.add('hide');$('htRun').classList.remove('hide');showQ();return}
-    startLive(ay,n,f,t)
-  }catch(e){$('htGo').disabled=false;toast('تعذّر تحميل السورة، تحقق من الاتصال',1)}};
-function showQ(){const it=Q.items[Q.i];$('htRes').innerHTML='';$('htNext').classList.add('hide');$('htShow').classList.remove('hide');Q.done=false;
-  $('htCue').textContent=`السؤال ${ar(Q.i+1)} من ${ar(Q.items.length)}`;$('htP').textContent=it.pre+' …';
-  if(Q.type==='complete'){$('htQ').textContent='أكمل الآية بصوتك';$('htOpt').innerHTML='';$('htRec').classList.toggle('hide',!SR)}
-  else{$('htQ').textContent='في أي سورة هذه الآية؟';$('htRec').classList.toggle('hide',!SR);
-    $('htOpt').innerHTML=it.opts.map(o=>`<button class="alt" data-o="${esc(o)}">${esc(o)}</button>`).join('');
-    $$('#htOpt [data-o]').forEach(b=>b.onclick=()=>surahAns(b.dataset.o===it.name?1:0))}}
-function finishQ(sc,html){if(Q.done)return;Q.done=true;Q.sc.push(sc);$('htShow').classList.add('hide');$('htNext').classList.remove('hide');$('htNext').textContent=Q.i>=Q.items.length-1?'إنهاء':'التالي';$('htRes').innerHTML=html}
-function surahAns(sc){const it=Q.items[Q.i];finishQ(sc,`<div class="big">${sc?'صحيح':'غير صحيح'}</div><div>الصواب: سورة <b>${esc(it.name)}</b> — آية ${ar(it.a)}</div><div class="qtxt">${esc(it.full)}</div>`)}
-$('htShow').onclick=()=>{if(!Q||Q.done)return;const it=Q.items[Q.i];if(Q.type==='surah')surahAns(0);else finishQ(0,`<div class="mu">الإجابة:</div><div class="qtxt">${esc(it.pre+' '+it.rest)}</div>`)};
-$('htRec').onclick=()=>{if(!SR||!Q||Q.done)return;const it=Q.items[Q.i];
-  listen({onEnd:txt=>{if(!txt.trim())return toast('لم أسمع شيئًا، حاول مرة أخرى',1);
-    if(Q.type==='complete'){const p=Math.round(Math.max(...ralts.map(t=>score(t,it.rest)))*100);finishQ(p/100,`<div class="big">${ar(p)}٪ — ${p>=75?'صحيح':'يحتاج مراجعة'}</div><div class="qtxt">${esc(it.pre+' '+it.rest)}</div>`)}
-    else surahAns(Math.max(...ralts.map(t=>score(t.replace(/^\s*سورة\s+/,''),it.name)))>=.7?1:0)}})};
-$('htNext').onclick=()=>{if(Q.i<Q.items.length-1){Q.i++;showQ();return}
-  const p=Math.round(Q.sc.reduce((a,b)=>a+b,0)/Q.sc.length*100);summary(p,`متوسط النتيجة في ${ar(Q.sc.length)} أسئلة`,{s:Q.n,f:Q.f,t:Q.t})};
+  $('htHist').innerHTML=Object.keys(v).sort().reverse().slice(0,10).map(k=>{const x=v[k];return `<div class="card"><b>${x.s?'سورة '+nm(x.s):'اختبار'}</b>${x.s?` <span class="mu">الآيات ${ar(x.f)}–${ar(x.t)}</span>`:''}<div class="big">${ar(x.p)}٪</div><div class="mu">${new Date(+k).toLocaleDateString('ar',{day:'numeric',month:'long',year:'numeric'})}</div></div>`}).join('')||'<p class="mu">لم تجرِ اختبارًا بعد.</p>'}
+function openHt(){drawSL($('htSF').value.trim());if(!SR){$('htGo').disabled=true;$('htSel').textContent='التسجيل الصوتي غير مدعوم في متصفحك (جرّب كروم على أندرويد).'}drawHist()}
+$('htGo').onclick=async()=>{if(!HN)return toast('اختر سورة أولًا',1);
+  let ay;try{ay=await getSurah(HN)}catch(e){return toast('تعذّر تحميل السورة، تحقق من الاتصال',1)}
+  const f=nv('htF')||1,t=nv('htT')||ay.length;if(f<1||t<f||t>ay.length)return toast(`اكتب أرقام آيات بين 1 و${ay.length}`,1);
+  startLive(ay,HN,f,t)};
+async function saveRes(p,x){try{await set(R('hifzTests',String(Date.now())),{ty:'live',p,...x})}catch(e){toast('تعذّر حفظ النتيجة',1)}drawHist()}
+function summary(p,txt,x){$('htDone').classList.remove('hide');$('htDone').innerHTML=`<h3>نتيجة الاختبار</h3><div class="big">${ar(p)}٪</div><p class="mu">${txt}</p>`;window.scrollTo({top:0,behavior:'smooth'});saveRes(p,x)}
 
-/* ---- المراجعة المباشرة: صفحة مخفية + يوقفك عند الخطأ ---- */
-function startLive(ay,n,f,t){const D=[],E=[],A=[];let h='';
+/* ---- الاختبار: صفحة مخفية + يوقفك عند الخطأ ---- */
+function startLive(ay,n,f,t){const D=[],E=[],A=[],nm=NMS()[n-1];
+  let h=`<h2 class="rpT">سورة ${esc(nm)}</h2><div class="bsm">أعوذ بالله من الشيطان الرجيم</div>${n!==1&&n!==9?'<div class="bsm">بسم الله الرحمن الرحيم</div>':''}<div class="mu rpH">ابدأ القراءة${f>1?' من الآية '+ar(f):''}</div>`;
   for(let i=f;i<=t;i++){wrd(ay[i-1]).forEach(x=>{h+=`<span class="w">${esc(x)}</span> `;D.push(x);E.push(phon(plainAr(x)));A.push(i)});h+=`<i class="n">${ar(i)}</i> `}
-  LV={D,E,A,n,f,t,base:0,tot:0,sk:0,k:-1,kc:0,err:null};
-  $('recPg').innerHTML=h;LV.W=[...$('recPg').querySelectorAll('.w')];ro.classList.add('live');$('htDone').classList.add('hide');
-  listen({hint:'ابدأ القراءة من أول النطاق…',live:true,keep:()=>LV.err!=null,onText:liveText,onEnd:liveEnd})}
-function evalAlt(txt){const V=LV;let r=plainAr(txt.replace(/^\s*سورة\s+/,'')).split(' ').filter(Boolean);
-  if(V.base===0&&MQ.test(plainAr(V.D[0]||'')))r=merge(r);
-  const sh=r.slice(),p=r.map(phon);let g=V.base,miss=-1;
+  LV={D,E,A,n,f,t,base:0,tot:0,sk:0,k:-1,kc:0,err:null,t0:Date.now()};
+  $('recPg').innerHTML=h;LV.W=[...$('recPg').querySelectorAll('.w')];ro.classList.remove('hide');ro.classList.add('live');document.body.style.overflow='hidden';$('recPg').scrollTop=0;
+  $('htDone').classList.add('hide');$('recTx').textContent='';stat();clearInterval(tmr);tmr=setInterval(stat,1000);
+  acc='';rcur='';recStop=false;recCancel=false;try{startRec()}catch(e){recClose()}}
+function stat(){const V=LV;if(!V)return;const got=Math.min(V.tot+V.sk,V.E.length),s=Math.floor((Date.now()-V.t0)/1000);
+  $('recSt').textContent=`الكلمات: ${ar(got)} من ${ar(V.E.length)}  •  الوقت: ${ar(String(Math.floor(s/60)).padStart(2,'0'))}:${ar(String(s%60).padStart(2,'0'))}`;$('recPi').style.width=got/V.E.length*100+'%'}
+function evalAlt(txt){const V=LV;const r=plainAr(txt.replace(/^\s*سورة\s+/,'')).split(' ').filter(Boolean);
+  let r2=r;if(V.base===0&&MQ.test(plainAr(V.D[0]||'')))r2=merge(r);
+  const p0=r2.map(phon),p=V.base===0?stripPre(p0,V.n===1||V.n===9):p0,sh=r2.slice(r2.length-p.length);let g=V.base,miss=-1;
   for(let i=0;i<p.length&&g<V.E.length;i++){
     if(near(p[i],V.E[g])){g++;continue}
     if(V.E[g].length<=3&&g+1<V.E.length&&near(p[i],V.E[g+1])){g+=2;continue}
@@ -1342,13 +1317,13 @@ function evalAlt(txt){const V=LV;let r=plainAr(txt.replace(/^\s*سورة\s+/,'')
   return {g,miss,said:sh[miss],n:p.length}}
 function liveText(alts,final){const V=LV,ev=alts.map(evalAlt);
   const b=ev.reduce((a,x)=>(x.g>a.g||(x.g===a.g&&x.miss<0&&a.miss>=0))?x:a,ev[0]),g=b.g;
-  V.sk=g-V.base;$('recTx').textContent='';
+  V.sk=g-V.base;$('recTx').textContent='';stat();
   V.W.forEach((w,i)=>w.classList.toggle('on',i>=V.base&&i<g));
   if(g>V.base){const c=V.W[Math.min(g,V.W.length-1)];if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}
   if(b.miss<0){V.k=-1;V.kc=0;if(g>=V.E.length){recStop=true;if(rec)rec.stop()}return}
   if(b.miss<b.n-1){if(V.k===g)V.kc++;else{V.k=g;V.kc=1}if(V.kc>=2||final)liveErr(g,b.said)}}
 function liveErr(g,said){const V=LV;V.err=g;V.tot+=V.sk;V.sk=0;recStop=true;try{rec&&rec.abort()}catch(e){}beep();
-  $('recC').classList.remove('talk');ro.classList.remove('talking');const a=V.A[g];
+  $('recC').classList.remove('talk');ro.classList.remove('talking');const a=V.A[g];stat();
   V.W.forEach((w,i)=>{if(i===g)w.classList.add('bad');if(i>=g&&V.A[i]===a)w.classList.add('fix')});
   $('recTx').innerHTML=`<div style="color:var(--er);font-size:1.2rem">توقّف! قلت «${esc(said||'')}» والصواب «<b style="color:var(--au)">${esc(V.D[g])}</b>»</div><div class="mu">آية ${ar(a)}</div>`;
   $('recResume').classList.remove('hide');$('recStop').classList.add('hide')}
@@ -1356,9 +1331,8 @@ $('recResume').onclick=()=>{const V=LV,a=V.A[V.err],nb=V.A.findIndex((x,i)=>i>V.
   V.err=null;V.k=-1;V.kc=0;$('recResume').classList.add('hide');$('recStop').classList.remove('hide');
   if(nb<0){recClose();liveEnd();return}
   V.base=nb;V.sk=0;acc='';rcur='';recStop=false;recCancel=false;$('recTx').textContent='تابع من الآية '+ar(V.A[nb]);V.W[nb].scrollIntoView({block:'center',behavior:'smooth'});try{startRec()}catch(e){recClose()}};
-function liveEnd(){const V=LV;if(!V)return;const got=V.tot+V.sk,p=Math.round(Math.min(got,V.E.length)/V.E.length*100);
-  summary(p,`قرأت ${ar(Math.min(got,V.E.length))} من ${ar(V.E.length)} كلمة بدون أخطاء`,{s:V.n,f:V.f,t:V.t})}
-$('recCancel').addEventListener('click',()=>{if(L.live&&LV&&LV.err!=null){LV.err=null;recClose();liveEnd()}});
+function liveEnd(){const V=LV;if(!V)return;const got=Math.min(V.tot+V.sk,V.E.length),p=Math.round(got/V.E.length*100);
+  summary(p,`قرأت ${ar(got)} من ${ar(V.E.length)} كلمة بدون أخطاء — سورة ${esc(NMS()[V.n-1])} (${ar(V.f)}–${ar(V.t)})`,{s:V.n,f:V.f,t:V.t})}
 
 /* ---------- تذكير الصيام ---------- */
 function fastDays(n){const out=[],t=new Date();t.setHours(12,0,0,0);
@@ -1397,11 +1371,12 @@ new MutationObserver(()=>{if(!rd.classList.contains('hide')){rdFill();rd.scrollT
 
 /* ---------- قوائم: اختبار الحفظ + الصيام ---------- */
 [['htest','اختبار الحفظ','M9 12l2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],['fast','تذكير الصيام','M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z']].forEach(p=>{
-  const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(p[2])+p[1];place(b,'العبادات');$('tiles').insertAdjacentHTML('beforeend',`<button data-p="${p[0]}">${ic(p[2])}${p[1]}</button>`)});
+  const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(p[2])+p[1];p[0]==='htest'?placeFirst(b,'القرآن والعلم'):place(b,'العبادات');$('tiles').insertAdjacentHTML(p[0]==='htest'?'afterbegin':'beforeend',`<button data-p="${p[0]}">${ic(p[2])}${p[1]}</button>`)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='htest')setTimeout(openHt,0);if(b.dataset.p==='fast')setTimeout(drawFast,0)});
 
 /* ---------- اقتراحات لك (الرئيسية) ---------- */
 const SG=document.createElement('div');SG.className='card';SG.id='sugg';$('tiles').before(SG);
+const HC=document.createElement('div');HC.className='card';HC.style.cssText='display:flex;gap:1rem;align-items:center;flex-wrap:wrap';HC.innerHTML='<div style="flex:1;min-width:220px"><h3 style="margin:0">اختبر حفظك</h3><p class="mu" style="margin:.3rem 0 0">اقرأ من حفظك بصوتك وسنوقفك فورًا عند أي خطأ.</p></div><button class="gold" data-p="htest">ابدأ الاختبار</button>';SG.before(HC);
 const SGI={adhkar:'M9 3h6M10 3v2M14 3v2M8 7h8a2 2 0 0 1 2 2v7a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a2 2 0 0 1 2-2zM12 10v5',quran:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6',fast:'M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z',htest:'M9 12l2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',ptrack:'M5 13l4 4L19 7M3 4h18v16H3z',tasbih:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v4l3 2',events:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4'};
 function drawSugg(){const h=new Date().getHours(),d=new Date().getDay(),S=[];
   if(h>=4&&h<11)S.push(['adhkar','أذكار الصباح']);else if(h>=15&&h<21)S.push(['adhkar','أذكار المساء']);else if(h>=21||h<4)S.push(['adhkar','أذكار النوم']);
@@ -1430,6 +1405,15 @@ $$('#sunA [data-sc]').forEach(b=>b.onclick=()=>{let l=+b.dataset.left;const m=+b
   l--;b.dataset.left=l;b.textContent=l>0?'المتبقي: '+ar(l):'تم — اضغط للإعادة'});
 {const b=document.createElement('button');b.dataset.p='sunan';b.innerHTML=ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6')+'السنن والأذكار بعد الصلاة';place(b,'العبادات');
  $('tiles').insertAdjacentHTML('beforeend',`<button data-p="sunan">${ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6')}السنن والأذكار</button>`)}
+
+/* ---------- الجوال: الشريط السفلي يظهر عند نهاية الصفحة فقط ---------- */
+$('bnav').innerHTML=`<button data-p="dash">${ic('M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6')}الرئيسية</button><button id="moreB">${ic('M4 6h16M4 12h16M4 18h16')}المزيد</button>`;
+$('moreB').onclick=()=>{$('nav').classList.add('open');$('ov').classList.add('on')};
+const atEnd=()=>{const e=innerHeight+scrollY>=document.documentElement.scrollHeight-70;$('bnav').classList.toggle('show',e);document.body.classList.toggle('atEnd',e)};
+addEventListener('scroll',atEnd,{passive:true});addEventListener('resize',atEnd);
+document.addEventListener('click',e=>{if(e.target.closest('[data-p]'))setTimeout(atEnd,400)});
+new MutationObserver(()=>setTimeout(atEnd,200)).observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+setTimeout(atEnd,500);
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='sched')setTimeout(loadSch,0);if(b.dataset.p==='dash')setTimeout(loadDash,0)});
 </script>
