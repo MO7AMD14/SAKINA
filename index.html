@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{if(localStorage.getItem('sk_theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;600&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;600&family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#080d26;--bg2:#0f1740;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.13);--tx:#eef1fb;--mu:#a9b2d6;--pri:#3fc1b0;--lap:#2a50c8;--au:#ecbc58;--er:#ff6b6b;--sh:0 10px 40px rgba(0,0,0,.35)}
 :root.light{color-scheme:light;--bg:#eef2f8;--bg2:#ffffff;--card:#ffffff;--bd:#d6dfee;--tx:#0f1a3d;--mu:#55648c;--pri:#0e8f84;--au:#a9791c;--er:#c93a3a;--sh:0 8px 28px rgba(30,50,110,.13)}
@@ -253,10 +253,32 @@ body.tfOpen #abar{display:none!important}
  #bnav .ic{width:24px;height:24px;color:var(--au)}
  #bnav #moreB{background:linear-gradient(135deg,var(--lap),var(--pri));color:#fff;border:0}#bnav #moreB .ic{color:#fff}
 }
+#splash{gap:1rem}.spTip{min-height:1.9rem;color:var(--mu);font-size:1.05rem;transition:opacity .35s;text-align:center;padding:0 1rem}.spTip.f{opacity:0}
+.spBar{width:210px;height:5px;background:var(--bd);border-radius:9px;overflow:hidden}.spBar i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,var(--pri),var(--au));animation:barM 1.4s ease-in-out infinite}
+@keyframes barM{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+#topNm{position:fixed;top:max(.7rem,env(safe-area-inset-top));left:3.9rem;z-index:50;height:46px;display:flex;align-items:center;font-family:'Aref Ruqaa','Tajawal',serif;font-size:1.4rem;font-weight:700;color:var(--au);max-width:34vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 2px 12px rgba(0,0,0,.45)}#topNm:empty{display:none}
+nav .grp{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:.85rem;font-weight:700;color:var(--au);padding:.5rem .7rem;border-radius:10px;margin:.8rem 0 .25rem;background:rgba(236,188,88,.08);border-inline-start:3px solid var(--au)}
+nav .grp::after{content:"";width:8px;height:8px;border-right:2px solid var(--au);border-bottom:2px solid var(--au);transform:rotate(45deg);transition:transform .25s;margin-inline-start:.5rem}
+nav .grp.cl::after{transform:rotate(-45deg)}
+nav button.gHide{display:none!important}
+nav button{border-radius:12px}nav button .ic{color:var(--pri)}nav button.on .ic{color:#fff}
+#tiles{display:block!important}.tg{margin:1.2rem 0 .5rem;color:var(--au);font-size:1.05rem}
+.tiles button{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border-radius:18px;padding:.9rem .4rem;font-weight:600}
+.tiles .ic{width:26px;height:26px;padding:8px;box-sizing:content-box;border-radius:14px;background:rgba(236,188,88,.13)}
+.libG{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+.lib{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;padding:1rem;text-align:right;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:18px}
+.lib .ic{width:28px;height:28px;color:var(--au)}.lib small{color:var(--mu);font-weight:400}
+#recOv.live{--bg:#080d26;--bg2:#0f1740;--tx:#eef1fb;--mu:#a9b2d6;--bd:rgba(255,255,255,.14);background:radial-gradient(900px 520px at 85% -10%,rgba(42,80,200,.5),transparent),radial-gradient(700px 520px at 0% 100%,rgba(63,193,176,.22),transparent),#080d26;color:#eef1fb}
+#recOv.live::before{border:3px double rgba(236,188,88,.55)}
+#recOv.live .recC{border-color:var(--pri)}
+#recPg .rpT{border-color:var(--au);background:linear-gradient(135deg,rgba(42,80,200,.55),rgba(63,193,176,.25));color:#fff}
+#recPg .bsm{color:var(--au)}#recPg .n{border-color:var(--au);color:var(--au)}
+#recPg span.w.on{color:#eef1fb}#recPg span.w.fix{color:var(--au)}#recPg span.w.bad{color:#ff6b6b}
 </style>
 </head>
 <body>
-<div id="splash"><div class="spW"><svg class="spStar" viewBox="-100 -100 200 200"><use href="#star"/></svg><img src="icon-180.png" alt="سكينة"></div><div class="spT">سَكينة</div><div class="spD"><i></i><i></i><i></i></div></div>
+<div id="splash"><div class="spW"><svg class="spStar" viewBox="-100 -100 200 200"><use href="#star"/></svg><img src="icon-180.png" alt="سكينة"></div><div class="spT">سَكينة</div><div class="spTip" id="spTip">سبحان الله وبحمده</div><div class="spBar"><i></i></div></div>
+<script>(function(){var t=["سبحان الله وبحمده","﴿ألا بذكر الله تطمئن القلوب﴾","لا حول ولا قوة إلا بالله","اللهم صلِّ وسلم على نبينا محمد","أستغفر الله العظيم"],i=0,e=document.getElementById("spTip"),s=document.getElementById("splash");if(!e)return;var n=setInterval(function(){if(!s||s.classList.contains("off")){clearInterval(n);return}e.classList.add("f");setTimeout(function(){i=(i+1)%t.length;e.textContent=t[i];e.classList.remove("f")},350)},1700)})();</script>
 <script>
 setTimeout(function(){var s=document.getElementById('splash');if(s&&!s.classList.contains('off')){s.classList.add('off');
 if(!window.__ready){document.getElementById('authV').classList.remove('hide');var t=document.getElementById('toast');t.textContent='تعذّر الاتصال بـ Firebase. شغّل الموقع عبر استضافة أو سيرفر محلي (وليس بفتح الملف مباشرة) وتأكد من الإنترنت.';t.className='show err'}}},6000);
@@ -1294,7 +1316,7 @@ document.body.appendChild(ro);
 let acc='',rcur='',recStop=false,recCancel=false,recT=null,L={},LV=null,tmr=null;
 const talk=()=>{$('recC').classList.add('talk');ro.classList.add('talking');clearTimeout(recT);recT=setTimeout(()=>{$('recC').classList.remove('talk');ro.classList.remove('talking')},1400)};
 const recClose=()=>{clearInterval(tmr);if(LV)clearTimeout(LV.rt);ro.classList.add('hide');ro.classList.remove('live','talking','err');$('recC').classList.remove('talk');$('recResume').classList.add('hide');$('recStop').classList.remove('hide');document.body.style.overflow='';if(histOn){histOn=false;history.back()}};
-function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=220;o.type='square';g.gain.value=.15;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.35)}catch(e){}try{navigator.vibrate&&navigator.vibrate([150,60,150])}catch(e){}}
+function beep(){try{if(SFX)sfx.err()}catch(e){}try{navigator.vibrate&&navigator.vibrate([150,60,150])}catch(e){}}
 function startRec(){rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=false;
   rec.maxAlternatives=5;rec.onspeechstart=talk;rec.onsoundstart=talk;rec.onaudiostart=talk;
   rec.onresult=e=>{const R=[...e.results],alts=[0,1,2,3,4].map(j=>(acc+' '+R.map(r=>(r[j]||r[0]).transcript).join(' ')).trim());rcur=alts[0];talk();liveText(alts,R[R.length-1].isFinal)};
@@ -1363,7 +1385,7 @@ function liveText(alts,final){const V=LV;if(V.err!=null)return;const ev=alts.map
 function liveErr(g,said){const V=LV;V.err=g;recStop=true;try{rec&&rec.abort()}catch(e){}beep();
   $('recC').classList.remove('talk');ro.classList.remove('talking');ro.classList.add('err');const a=V.A[g];if(!V.errs.includes(a))V.errs.push(a);
   V.W.forEach((w,i)=>{if(V.A[i]===a){w.classList.remove('on','fix');w.classList.add('bad')}});follow(V.W[g]);
-  $('recTx').innerHTML=`<div style="color:#d62828;font-size:1.3rem;font-weight:700">لقد غلطت في الآية ${ar(a)}</div><div style="margin-top:.4rem">الأصل: <b style="color:#8a5a00">${esc(V.ay[a-1])}</b></div><div class="mu">سنعيدك إلى بداية الآية…</div>`;
+  $('recTx').innerHTML=`<div style="color:#ff6b6b;font-size:1.3rem;font-weight:700">لقد غلطت في الآية ${ar(a)}</div><div style="margin-top:.4rem">الأصل: <b style="color:var(--au)">${esc(V.ay[a-1])}</b></div><div class="mu">سنعيدك إلى بداية الآية…</div>`;
   $('recResume').textContent='تخطّي الآية';$('recResume').classList.remove('hide');$('recStop').classList.add('hide');
   clearTimeout(V.rt);V.rt=setTimeout(()=>goOn(false),4000)}
 function goOn(skip){const V=LV;if(!V||V.err==null)return;clearTimeout(V.rt);const a=V.A[V.err];
@@ -1495,8 +1517,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-p="duas"]'))set
 /* ---------- أصوات الموقع ---------- */
 let AC=null,SFX=true,welcomePending=true;try{SFX=localStorage.getItem('sk_sfx')!=='0'}catch(e){}
 const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
-function tone(f,t0,d,g=.06,type='sine'){const c=ac();if(!c)return;const o=c.createOscillator(),v=c.createGain(),t=c.currentTime+t0;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+.03)}
-const sfx={click(){tone(740,0,.07,.04)},nav(){tone(523,0,.12,.05);tone(784,.07,.16,.05)},start(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.14,.6,.07,'triangle'))},ok(){[523,659,784].forEach(f=>tone(f,0,.9,.05))},welcome(){[392,523,659,784].forEach((f,i)=>tone(f,i*.16,.8,.06,'triangle'))}};
+function bell(f,t0,d,g){const c=ac();if(!c)return;const t=c.currentTime+t0;[[1,1],[2,.35],[3.01,.12]].forEach(([m,a])=>{const o=c.createOscillator(),v=c.createGain();o.type='sine';o.frequency.value=f*m;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g*a,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d/(m>1?m*.6:1));o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+.05)})}
+const sfx={click(){bell(1175,0,.12,.03)},nav(){bell(784,0,.2,.04);bell(1047,.07,.3,.035)},start(){[523,659,784,1047,1319].forEach((f,i)=>bell(f,i*.12,.9,.05))},ok(){[523,659,784,1047].forEach((f,i)=>bell(f,i*.07,1.1,.045))},welcome(){[392,494,587,784].forEach((f,i)=>bell(f,i*.18,1.2,.05))},err(){bell(330,0,.5,.07);bell(247,.14,.7,.07)}};
 document.addEventListener('pointerdown',e=>{if(!SFX)return;if(welcomePending){welcomePending=false;sfx.welcome();return}const b=e.target.closest('button,[data-p]');if(b&&!b.disabled)(b.dataset.p?sfx.nav:sfx.click)()},true);
 {const sc=document.createElement('div');sc.className='card';sc.innerHTML='<h3>أصوات الموقع</h3><label class="row" style="margin:0"><input type="checkbox" id="sfxT" style="margin:0"> تشغيل أصوات الأزرار والترحيب</label>';$('settings').appendChild(sc);
   $('sfxT').checked=SFX;$('sfxT').onchange=e=>{SFX=e.target.checked;try{localStorage.setItem('sk_sfx',SFX?'1':'0')}catch(x){}if(SFX)sfx.ok()}}
@@ -1515,24 +1537,88 @@ const TJ=[['النون الساكنة والتنوين',[['الإظهار','عن
 ['المدود',[['المد الطبيعي','حركتان'],['المد المتصل','واجب: أربع أو خمس حركات'],['المد المنفصل','جائز: من حركتين إلى خمس'],['المد اللازم','ست حركات']]],
 ['القلقلة',[['حروفها','قطب جد: ق ط ب ج د، إذا سكنت ظهر لها صدى']]]];
 mk('tajweed',`<h2>أحكام التجويد المبسّطة</h2><p class="help">ملخص للأحكام الأساسية. للتعلّم الدقيق اقرأ على شيخ متقن.</p>${TJ.map(g=>`<div class="card"><h3>${g[0]}</h3>${g[1].map(r=>`<div style="padding:.5rem 0;border-bottom:1px solid var(--bd)"><b style="color:var(--au)">${r[0]}</b><div>${r[1]}</div></div>`).join('')}</div>`).join('')}`);
-const MQURL='https://www.google.com/maps/search/mosque+near+me';
 [['pillars','أركان الإسلام والإيمان',HI.pillars],['tajweed','أحكام التجويد',HI.tajweed],['mosque','مساجد قريبة','M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10zM12 8v3']].forEach(p=>{
   const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(p[2])+p[1];$('out').before(b);$('tiles').insertAdjacentHTML('beforeend',`<button data-p="${p[0]}">${ic(p[2])}${p[1]}</button>`)});
 ['pillars','tajweed'].forEach(id=>{const h=document.querySelector('#'+id+' h2');h&&h.insertAdjacentHTML('afterbegin',ic(HI[id]))});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p="mosque"]');if(!b)return;e.stopPropagation();e.preventDefault();$('nav').classList.remove('open');$('ov').classList.remove('on');window.open(MQURL,'_blank','noopener')},true);
 
 /* ---------- حديث اليوم في الرئيسية ---------- */
 const HDC=document.createElement('div');HDC.className='card';HDC.innerHTML='<div class="mu">حديث اليوم</div><div class="atxt" id="hdDay">…</div><div class="mu" id="hdNo"></div>';$('tiles').after(HDC);
 (async()=>{try{const j=await (await fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nawawi.min.json')).json(),l=(j.hadiths||[]).filter(h=>h.text),d=l[Math.floor(Date.now()/864e5)%l.length];
   $('hdDay').textContent=d.text;$('hdNo').textContent='الأربعون النووية — الحديث '+ar(d.hadithnumber)}catch(e){HDC.classList.add('hide')}})();
 
-/* ---------- ترتيب القوائم والأيقونات ---------- */
-(()=>{const NAV=[['الرئيسي',['dash','events','cal','conv']],['القرآن والعلم',['htest','quran','fav','adhkar','hadith','asma','duas','tajweed','pillars']],['الصلاة والعبادات',['prayer','ptrack','sunan','learn','tasbih','qibla','mosque','fast']],['خططي',['khatma','sched']],['حسابي',['settings']]];
+
+
+/* ---------- الاسم بجانب الصورة ---------- */
+{const nc=document.createElement('div');nc.className='card';nc.innerHTML='<h3>الاسم</h3><div class="row"><input id="unm" placeholder="اكتب اسمك" maxlength="24" style="flex:1;min-width:160px;margin:0"><button id="unmS">حفظ الاسم</button></div>';$('settings').appendChild(nc);
+  const tn=document.createElement('span');tn.id='topNm';$('app').appendChild(tn);
+  const setName=v=>{v=(v||'').trim();tn.textContent=v;$('unm').value=v;const h=document.querySelector('.hero h2');if(h)h.textContent=v?'السلام عليكم يا '+v:'السلام عليكم ورحمة الله'};
+  $('unmS').onclick=async()=>{const v=$('unm').value.trim();try{await set(R('profile','name'),v||null);setName(v);toast('تم حفظ الاسم')}catch(e){toast('تعذّر الحفظ',1)}};
+  onAuthStateChanged(auth,async u=>{if(!u)return;try{const s=await get(R('profile','name'));if(s.exists())setName(s.val())}catch(e){}})}
+
+/* ---------- المساجد القريبة ---------- */
+mk('mosque',`<h2>المساجد القريبة</h2><p class="help">اختر نوع المكان وطريقة البحث، وسنفتح لك الخرائط. المدينة والدولة مأخوذتان من إعدادات مواقيت الصلاة.</p>
+<div class="card"><div class="mu">الصلاة القادمة</div><div class="big" id="msN">—</div></div>
+<div class="card"><div class="grid"><label>نوع المكان<select id="msT"><option value="مسجد">مسجد</option><option value="جامع">جامع (لصلاة الجمعة)</option><option value="مصلى">مصلى</option><option value="مصلى نساء">مصلى نساء</option><option value="مركز إسلامي">مركز إسلامي</option></select></label>
+<label>طريقة البحث<select id="msW"><option value="here">قرب موقعي الحالي</option><option value="city">في مدينتي</option></select></label></div>
+<div class="mu" id="msC" style="margin-bottom:.8rem"></div><button id="msGo">بحث في الخرائط</button><div id="msR" style="margin-top:.8rem"></div></div>`);
+const msUpd=()=>{$('msN').textContent=($('dNext').textContent||'—')+' — '+($('dCd').textContent||'');$('msC').textContent='المدينة: '+$('city').value+' — '+$('country').value};
+setInterval(()=>{if(!$('mosque').classList.contains('hide'))msUpd()},1000);
+$('msW').onchange=msUpd;
+$('msGo').onclick=()=>{const q=$('msT').value,R2=$('msR');R2.innerHTML='';
+  if($('msW').value==='city'){window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' '+$('city').value+' '+$('country').value),'_blank','noopener');return}
+  if(!navigator.geolocation)return toast('المتصفح لا يدعم تحديد الموقع',1);
+  R2.innerHTML='<span class="mu">جارٍ تحديد موقعك…</span>';
+  navigator.geolocation.getCurrentPosition(p=>{R2.innerHTML=`<a href="https://www.google.com/maps/search/${encodeURIComponent(q)}/@${p.coords.latitude},${p.coords.longitude},15z" target="_blank" rel="noopener"><button class="gold" type="button">افتح الخرائط الآن</button></a>`},()=>{R2.innerHTML='<span class="mu">لم يتم السماح بالموقع، اختر «في مدينتي».</span>'},{timeout:12000})};
+
+/* ---------- صفحات جديدة: الصيام + الحج والعمرة + السنن والآداب ---------- */
+const cardsOf=a=>a.map(c=>`<div class="card"><h3>${c[0]}</h3>${Array.isArray(c[1])?olx(c[1]):`<p style="margin:0;line-height:2.1">${c[1]}</p>`}</div>`).join('');
+mk('siyam',`<h2>أحكام الصيام وآدابه</h2><p class="help">ملخص مبسّط. للتفصيل والخلاف الفقهي راجع عالمًا أو كتابًا موثوقًا.</p>${cardsOf([
+['فضل الصيام','في الحديث القدسي: «كل عمل ابن آدم له إلا الصيام فإنه لي وأنا أجزي به» (متفق عليه).'],
+['أركان الصيام','النية (من الليل في صيام الفرض)، والإمساك عن المفطرات من طلوع الفجر إلى غروب الشمس.'],
+['مفطرات الصيام',['الأكل والشرب عمدًا','الجماع','إنزال المني بشهوة','الحيض والنفاس','القيء عمدًا','ومن أكل أو شرب ناسيًا فصومه صحيح (متفق عليه)']],
+['سنن الصيام وآدابه',['السحور: «تسحّروا فإن في السحور بركة» (متفق عليه)','تعجيل الفطر','الإفطار على رطب أو تمر أو ماء','دعاء الإفطار: «ذهب الظمأ وابتلّت العروق وثبت الأجر إن شاء الله» (رواه أبو داود)','الإكثار من القرآن والذكر وحفظ اللسان']],
+['أصحاب الأعذار','المريض والمسافر يفطران ويقضيان بعد ذلك، وللحائض والنفساء الفطر والقضاء.'],
+['صيام التطوع','الاثنين والخميس، والأيام البيض (١٣ و١٤ و١٥ من الشهر الهجري)، ويوم عرفة، وعاشوراء، وستّ من شوال. (راجع صفحة «تذكير الصيام»)']])}`);
+mk('hajj',`<h2>الحج والعمرة</h2><p class="help">خطوات مختصرة لتعرّف الصورة العامة. للتعلّم العملي اسأل أهل العلم وتعلّم من مرشد معتمد.</p>${cardsOf([
+['خطوات العمرة',['الإحرام من الميقات والنية والتلبية','دخول المسجد الحرام والطواف سبعة أشواط حول الكعبة','ركعتان خلف مقام إبراهيم إن تيسّر','السعي بين الصفا والمروة سبعة أشواط','الحلق أو التقصير']],
+['خطوات الحج',['الإحرام والنية والتلبية','يوم التروية (٨ ذو الحجة): المبيت بمنى','يوم عرفة (٩): الوقوف بعرفة، وهو ركن الحج الأعظم','المبيت بمزدلفة ثم الدفع إلى منى','يوم النحر (١٠): رمي جمرة العقبة، ثم النحر، ثم الحلق أو التقصير، ثم طواف الإفاضة والسعي','أيام التشريق (١١–١٣): المبيت بمنى ورمي الجمرات الثلاث','طواف الوداع عند المغادرة']],
+['فضل الحج','قال النبي ﷺ: «من حج فلم يرفث ولم يفسق رجع كيوم ولدته أمه» (متفق عليه).']])}`);
+mk('adab',`<h2>السنن والآداب اليومية</h2><p class="help">آداب نبوية في الحياة اليومية، أخذناها من كتب السنة المشهورة.</p>${cardsOf([
+['عند الاستيقاظ','«الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور» (رواه البخاري). ومن السنة السواك.'],
+['عند الأكل',['التسمية: «بسم الله»','الأكل باليد اليمنى ومما يليك','الحمد لله بعد الفراغ']],
+['عند دخول المسجد والخروج منه','يدخل بالرجل اليمنى ويقول: «اللهم افتح لي أبواب رحمتك»، ويخرج باليسرى ويقول: «اللهم إني أسألك من فضلك» (رواه مسلم).'],
+['عند الخروج من البيت','«بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله» (رواه أبو داود والترمذي).'],
+['اللباس والطهارة','البدء باليمين في اللبس والوضوء، وباليسار في الخلع.'],
+['السلام والتعامل','إفشاء السلام، والبشاشة وطيب الكلام، وبرّ الوالدين وصلة الرحم.'],
+['عند النوم',['الوضوء قبل النوم','أذكار النوم: آية الكرسي والمعوذات','النوم على الشق الأيمن']]])}`);
+Object.assign(HI,{library:'M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6M8 11h6',siyam:'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z',hajj:'M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8',adab:'M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z',mosque:'M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10zM12 8v3'});
+/* المكتبة الإسلامية: مدخل يجمع كل شيء */
+const LIB=[['pillars','أركان الإسلام والإيمان','العقيدة والأركان'],['learn','الوضوء والصلاة','خطوات عملية'],['sunan','السنن الراتبة والأذكار بعد الصلاة','لكل صلاة'],['adab','السنن والآداب اليومية','من هدي النبي ﷺ'],['siyam','أحكام الصيام وآدابه','فضل ومفطرات وسنن'],['hajj','الحج والعمرة','الخطوات العامة'],['tajweed','أحكام التجويد','لتحسين التلاوة'],['asma','أسماء الله الحسنى','٩٩ اسمًا'],['duas','أدعية من القرآن','بنصها من المصحف'],['adhkar','الأذكار والأدعية','حصن المسلم بالصوت'],['hadith','الأربعون النووية','مع الاستماع'],['events','المناسبات الإسلامية','كم يوم فاضل'],['fast','تذكير الصيام','أيام الصيام المستحبة'],['mosque','المساجد القريبة','على الخرائط']];
+mk('library',`<h2>المكتبة الإسلامية</h2><p class="help">كل ما يحتاجه المسلم في مكان واحد: العقيدة والعبادات والقرآن والأذكار والمناسبات.</p><div class="libG">${LIB.map(x=>`<button class="lib" data-p="${x[0]}">${ic(HI[x[0]]||HI.library)}<b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>`);
+['library','siyam','hajj','adab','mosque'].forEach(id=>{const h=document.querySelector('#'+id+' h2');if(h&&!h.querySelector('.ic'))h.insertAdjacentHTML('afterbegin',ic(HI[id]))});
+[['library','المكتبة الإسلامية'],['siyam','أحكام الصيام'],['hajj','الحج والعمرة'],['adab','السنن والآداب']].forEach(p=>{
+  const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(HI[p[0]])+p[1];$('out').before(b);$('tiles').insertAdjacentHTML('beforeend',`<button data-p="${p[0]}">${ic(HI[p[0]])}${p[1]}</button>`)});
+/* توسيع أحكام التجويد */
+document.querySelector('#tajweed').insertAdjacentHTML('beforeend',[
+['الإدغام',[['المثلان','حرفان متماثلان أولهما ساكن، مثل: اضرب بعصاك'],['المتجانسان','متحدان مخرجًا مختلفان صفة، مثل: قد تبين'],['المتقاربان','متقاربان مخرجًا أو صفة، مثل: قل رب']]],
+['اللام',[['اللام الشمسية','تُدغم في الحرف بعدها: ت ث د ذ ر ز س ش ص ض ط ظ ل ن'],['اللام القمرية','تظهر لفظًا: ء ب ج ح خ ع غ ف ق ك م و هـ ي'],['لام لفظ الجلالة','تُفخّم بعد الفتح أو الضم، وتُرقّق بعد الكسر']]],
+['الراء',[['التفخيم','إذا كانت مفتوحة أو مضمومة، أو ساكنة بعد فتح أو ضم'],['الترقيق','إذا كانت مكسورة، أو ساكنة بعد كسر أصلي']]],
+['مدود أخرى',[['مد البدل','همزة قبل حرف مد، ومقداره حركتان'],['مد الصلة','هاء الضمير بين متحركين: صغرى حركتان، وكبرى إذا جاءت بعدها همزة'],['المد العارض للسكون','عند الوقف: حركتان أو أربع أو ست'],['مد اللين','واو أو ياء ساكنتان بعد فتح، عند الوقف']]],
+['الغنة',[['الغنة','صوت يخرج من الخيشوم، وأكمل ما تكون في النون والميم المشددتين'],['مقدارها','حركتان']]],
+['الوقف',[['علامات الوقف','م: وقف لازم • لا: لا يوقف عليه • ج: جائز • قلى: الوقف أولى • صلى: الوصل أولى'],['الوقف على الساكن','يكون بالسكون، أو بالروم، أو بالإشمام في المضموم']]]
+].map(g=>`<div class="card"><h3>${g[0]}</h3>${g[1].map(r=>`<div style="padding:.5rem 0;border-bottom:1px solid var(--bd)"><b style="color:var(--au)">${r[0]}</b><div>${r[1]}</div></div>`).join('')}</div>`).join(''));
+
+/* ---------- القوائم: مجموعات قابلة للطي + الرئيسية مقسّمة ---------- */
+(()=>{const NAV=[['الرئيسي',['dash','events','cal','conv']],['القرآن الكريم',['htest','quran','fav','tajweed','duas','asma']],['الأذكار والأحاديث',['adhkar','sunan','hadith','adab']],['الصلاة والعبادات',['prayer','ptrack','tasbih','qibla','mosque','fast']],['المكتبة الإسلامية',['library','pillars','learn','siyam','hajj']],['خططي',['khatma','sched']],['حسابي',['settings']]];
   const nv2=$('nav'),out=$('out'),B={};nv2.querySelectorAll('button[data-p]').forEach(b=>B[b.dataset.p]=b);nv2.querySelectorAll('.grp').forEach(g=>g.remove());
-  const used=new Set();NAV.forEach(([t,ids])=>{const g=document.createElement('div');g.className='grp';g.textContent=t;out.before(g);ids.forEach(id=>{if(B[id]){out.before(B[id]);used.add(id)}})});
+  let closed=[];try{closed=JSON.parse(localStorage.getItem('sk_navc')||'[]')}catch(e){}
+  const used=new Set();NAV.forEach(([t,ids],gi)=>{const g=document.createElement('div');g.className='grp';g.textContent=t;g.dataset.g=gi;out.before(g);ids.forEach(id=>{if(B[id]){B[id].dataset.g=gi;out.before(B[id]);used.add(id)}})});
   Object.keys(B).filter(k=>!used.has(k)).forEach(k=>out.before(B[k]));
-  const T=$('tiles'),m={};[...T.querySelectorAll('button')].forEach(b=>{if(!m[b.dataset.p])m[b.dataset.p]=b});T.innerHTML='';
-  ['htest','quran','adhkar','hadith','prayer','ptrack','tasbih','qibla','mosque','khatma','sched','sunan','learn','tajweed','pillars','duas','asma','fast','events','conv','fav','cal'].forEach(k=>{if(m[k]){T.appendChild(m[k]);delete m[k]}});Object.values(m).forEach(b=>T.appendChild(b))})();
+  const apply=()=>nv2.querySelectorAll('.grp').forEach(g=>{const c=closed.includes(+g.dataset.g);g.classList.toggle('cl',c);nv2.querySelectorAll(`button[data-g="${g.dataset.g}"]`).forEach(b=>b.classList.toggle('gHide',c))});
+  nv2.addEventListener('click',e=>{const g=e.target.closest('.grp');if(!g)return;const i=+g.dataset.g,k=closed.indexOf(i);k<0?closed.push(i):closed.splice(k,1);try{localStorage.setItem('sk_navc',JSON.stringify(closed))}catch(x){}apply()});apply();
+  const T=$('tiles'),m={};[...T.querySelectorAll('button')].forEach(b=>{if(!m[b.dataset.p])m[b.dataset.p]=b});T.innerHTML='';T.classList.remove('tiles');
+  [1,2,3,4,5,0].forEach(i=>{const [t,ids]=NAV[i],bs=ids.map(id=>m[id]).filter(Boolean);if(!bs.length)return;const h=document.createElement('h3');h.className='tg';h.textContent=i===0?'أدوات':t;const d=document.createElement('div');d.className='tiles';bs.forEach(b=>{d.appendChild(b);delete m[b.dataset.p]});T.append(h,d)});
+  const rest=Object.values(m);if(rest.length){const d=document.createElement('div');d.className='tiles';rest.forEach(b=>d.appendChild(b));T.appendChild(d)}})();
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='sched')setTimeout(loadSch,0);if(b.dataset.p==='dash')setTimeout(loadDash,0)});
 </script>
