@@ -86,7 +86,9 @@ nav{width:260px;padding:1rem;position:sticky;top:0;height:100vh;overflow:auto;di
 .brand{display:flex;gap:.6rem;align-items:center;font-weight:800;font-size:1.6rem;color:var(--au);margin-bottom:.8rem}.brand img{width:40px;border-radius:10px}
 nav .grp{font-size:.78rem;color:var(--mu);margin:.8rem .4rem .2rem;font-weight:600}
 nav button{display:flex;align-items:center;gap:.7rem;width:100%;background:transparent;text-align:right;color:var(--mu);box-shadow:none;font-weight:600;padding:.5rem .8rem}
-nav button:hover:not(:disabled){background:var(--card);transform:none;box-shadow:none;color:var(--tx)}
+nav button:hover:not(:disabled){background:var(--card);transform:none!important;box-shadow:none;color:var(--tx)}
+nav button:active{transform:none!important;box-shadow:none!important}
+nav button{flex:0 0 auto;min-height:42px;transition:background-color .15s,color .15s,border-color .15s}
 nav button.on{background:rgba(236,188,88,.09);color:var(--au);border-inline-start:3px solid var(--au);padding-inline-start:calc(.8rem - 3px)}
 main{flex:1;padding:1.5rem;max-width:1000px;margin:auto;width:100%;min-width:0}
 .pg.in{animation:rise .45s both}
@@ -283,22 +285,32 @@ body.tfOpen #abar{display:none!important}
 .hm button.s1{border-color:var(--au);background:rgba(236,188,88,.2)}.hm button.s2{background:linear-gradient(135deg,var(--lap),var(--pri));color:#fff;border-color:transparent}
 
 /* تحسينات واجهة سَكينة */
-#skTopNav{position:fixed;top:max(.65rem,env(safe-area-inset-top));left:.7rem;right:4.35rem;z-index:120;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+/* أدوات الهاتف فقط: زر المزيد وصورة الحساب، بلا زر منزل أو رجوع */
+#skTopNav{display:none}
 #skTopNav button{pointer-events:auto;min-width:46px;height:46px;padding:0 .75rem;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:.45rem;background:var(--bg2);color:var(--au);border:1px solid var(--bd);box-shadow:var(--sh)}
 #skTopNav .ic{width:24px;height:24px}
 #skMenuBtn{font-weight:800}
-#skBackBtn{width:46px;padding:0!important}
-#skBackBtn:disabled{opacity:.35;cursor:not-allowed}
-#topAv{cursor:pointer}
-#bnav{display:none!important}
-main{padding-top:4.8rem!important}
-#nav{z-index:150}
+#skBackBtn{display:none!important}
+#topAv{cursor:pointer;display:none}
+#bnav{display:none!important;visibility:hidden!important;pointer-events:none!important}
+main{padding-top:1.5rem!important}
+#nav{z-index:150;overscroll-behavior:contain;scrollbar-gutter:stable}
 #ov{z-index:145}
+@media(min-width:801px){#skTopNav,#topAv{display:none!important}nav{position:sticky;top:0;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}main{padding-top:1.5rem!important}}
 #tfBackdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:139}#tfBackdrop.on{display:block}
 #tfBox .row{flex-wrap:wrap;gap:.4rem}
 #tfBox #tfAy{padding:1rem;margin:.7rem 0;border:1px solid var(--bd);border-radius:14px;background:var(--card);font-family:'Amiri Quran','Amiri',serif;font-size:1.5rem;line-height:2.2}
 #tfBox #tfTx{padding:.2rem .2rem 1rem}
-@media(max-width:800px){main{padding:4.4rem .8rem 2rem!important}#tfBox{width:94vw;max-height:84dvh;padding:1rem!important}#tfBox .row button{font-size:.86rem;padding:.4rem .6rem}}
+@media(max-width:800px){
+ #skTopNav{display:flex;position:fixed;top:max(.65rem,env(safe-area-inset-top));left:.7rem;right:auto;z-index:160;align-items:center;gap:.5rem;pointer-events:none}
+ #skMenuBtn{min-width:46px;width:46px;padding:0!important}
+ #skMenuBtn span{display:none}
+ #topAv{display:grid!important;position:fixed;top:max(.65rem,env(safe-area-inset-top));left:4.2rem;right:auto;z-index:160;width:46px;height:46px;min-height:0!important;padding:0;border-radius:50%;border:2px solid var(--au);background:var(--bg2);overflow:hidden;place-items:center;box-shadow:var(--sh)}
+ main{padding:4.4rem .8rem 2rem!important}
+ #bnav{display:none!important}
+ #abar{bottom:1rem}
+ #tfBox{width:94vw;max-height:84dvh;padding:1rem!important}#tfBox .row button{font-size:.86rem;padding:.4rem .6rem}
+}
 
 </style>
 </head>
@@ -599,7 +611,6 @@ function go(p,opts={}){if(!document.getElementById(p)?.classList.contains('pg'))
   window.__sakinaCurrentPage=p;
   $$('.pg').forEach(x=>{const on=x.id===p;x.classList.toggle('hide',!on);x.classList.remove('in');if(on){void x.offsetWidth;x.classList.add('in')}});
   $$('nav button[data-p],#bnav button[data-p]').forEach(b=>{const active=b.dataset.p===p;b.classList.toggle('on',active);b.setAttribute('aria-current',active?'page':'false')});drawer(false);$('abar').classList.remove('on');window.scrollTo({top:0});
-  window.__sakinaSyncBack?.();
   ({dash:renderDash,wird:renderWird,khatma:()=>{renderKPrev();renderKhatma()},hifz:renderHifz,cal:renderCal,fav:renderFav,goals:renderGoals,notes:renderNotes,adhkar:loadAdhkar,hadith:loadHadith,quran:()=>{if(!curN)openSurah(S.last?.s||1,S.last?.a)}})[p]?.()}
 window.__sakinaGo=go;
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;if(b.closest('#nav')&&!b.matches('#nav button[data-p]'))return;e.stopPropagation();go(b.dataset.p)});
@@ -1521,13 +1532,11 @@ $$('#sunA [data-sc]').forEach(b=>b.onclick=()=>{let l=+b.dataset.left;const m=+b
 /* ---------- تنقّل موحّد للموبايل والكمبيوتر: القائمة والرئيسية في الأعلى ---------- */
 $('bnav').innerHTML='';
 const mobileNav=document.createElement('div');mobileNav.id='skTopNav';
-mobileNav.innerHTML=`<button id="skMenuBtn" type="button" aria-label="فتح المزيد">${ic('M4 6h16M4 12h16M4 18h16')}<span>المزيد</span></button><button id="skBackBtn" type="button" aria-label="العودة إلى الصفحة السابقة" title="رجوع">${ic('M15 18l-6-6 6-6')}</button>`;
+mobileNav.innerHTML=`<button id="skMenuBtn" type="button" aria-label="فتح المزيد" title="المزيد">${ic('M4 6h16M4 12h16M4 18h16')}<span>المزيد</span></button>`;
 $('app').appendChild(mobileNav);
 $('skMenuBtn').onclick=()=>{$('nav').classList.add('open');$('ov').classList.add('on')};
 window.__sakinaPageStack=[];window.__sakinaCurrentPage='dash';
-window.__sakinaSyncBack=()=>{const b=$('skBackBtn');if(b)b.disabled=window.__sakinaPageStack.length===0};
-$('skBackBtn').onclick=()=>{const stack=window.__sakinaPageStack;if(!stack.length)return;const prev=stack.pop();window.__sakinaGo?.(prev,{fromBack:true});window.__sakinaSyncBack()};
-$('topAv').setAttribute('title','الصورة الشخصية والإعدادات');window.__sakinaSyncBack();
+$('topAv').setAttribute('title','الصورة الشخصية والإعدادات');
 $('ov').onclick=()=>{$('nav').classList.remove('open');$('ov').classList.remove('on')};
 
 /* ---------- ميزات جديدة: أدعية القرآن + تعلّم الوضوء والصلاة + محوّل التاريخ ---------- */
