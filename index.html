@@ -269,6 +269,17 @@ body.tfOpen #abar{display:none!important}
 #recPg .rpT{border-color:var(--au);background:linear-gradient(135deg,rgba(42,80,200,.55),rgba(63,193,176,.25));color:#fff}
 #recPg .bsm{color:var(--au)}#recPg .n{border-color:var(--au);color:var(--au)}
 #recPg span.w.on{color:#eef1fb}#recPg span.w.fix{color:var(--au)}#recPg span.w.bad{color:#ff6b6b}
+.pgx{display:none}.pgx.act{display:block}
+#recPg.flipOut{animation:flipOut .38s ease-in forwards;transform-origin:right center}
+#recPg.flipIn{animation:flipIn .52s ease-out;transform-origin:right center}
+@keyframes flipOut{to{transform:perspective(1300px) rotateY(90deg);opacity:.15}}
+@keyframes flipIn{from{transform:perspective(1300px) rotateY(-90deg);opacity:.15}to{transform:perspective(1300px) rotateY(0);opacity:1}}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.32);transform:scale(0);animation:ripple .6s ease-out;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.4);opacity:0}}
+#skM .skb{animation:popIn .3s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes popIn{from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}
+.pg.in .libG>*,.pg.in .asm>*,.pg.in .tiles>*{animation:rise .5s both}
+.pg.in .libG>*:nth-child(2),.pg.in .tiles>*:nth-child(2){animation-delay:.04s}.pg.in .libG>*:nth-child(3),.pg.in .tiles>*:nth-child(3){animation-delay:.08s}.pg.in .libG>*:nth-child(4),.pg.in .tiles>*:nth-child(4){animation-delay:.12s}.pg.in .libG>*:nth-child(5),.pg.in .tiles>*:nth-child(5){animation-delay:.16s}.pg.in .libG>*:nth-child(6),.pg.in .tiles>*:nth-child(6){animation-delay:.2s}
 </style>
 </head>
 <body>
@@ -1352,15 +1363,21 @@ function summary(p,txt,x){$('htDone').classList.remove('hide');
 let histOn=false;
 function startLive(ay,n,f,t){const D=[],E=[],A=[],nm=NMS()[n-1];
   let h=`<h2 class="rpT">سورة ${esc(nm)}</h2><div class="bsm">أعوذ بالله من الشيطان الرجيم</div>${n!==1&&n!==9?'<div class="bsm">بسم الله الرحمن الرحيم</div>':''}<div class="mu rpH">ابدأ القراءة${f>1?' من الآية '+ar(f):''}</div>`;
-  for(let i=f;i<=t;i++){wrd(ay[i-1]).forEach(x=>{h+=`<span class="w">${esc(x)}</span> `;D.push(x);E.push(phon(plainAr(x)));A.push(i)});h+=`<i class="n">${ar(i)}</i> `}
-  LV={D,E,A,ay,n,f,t,base:0,G:new Uint8Array(E.length),err:null,t0:Date.now(),rt:null,errs:[]};
+  const cap=innerWidth<800?60:100,PG=[],pages=[''];let pg=0,cnt=0;
+  for(let i=f;i<=t;i++){const w=wrd(ay[i-1]);if(cnt>0&&cnt+w.length>cap){pg++;pages.push('');cnt=0}
+    let part='';w.forEach(x=>{part+=`<span class="w">${esc(x)}</span> `;D.push(x);E.push(phon(plainAr(x)));A.push(i);PG.push(pg)});part+=`<i class="n">${ar(i)}</i> `;pages[pg]+=part;cnt+=w.length}
+  h+=pages.map((p,k)=>`<div class="pgx${k===0?' act':''}" data-pg="${k}">${p}</div>`).join('');
+  LV={D,E,A,ay,n,f,t,PG,np:pages.length,page:0,base:0,G:new Uint8Array(E.length),err:null,t0:Date.now(),rt:null,errs:[]};
   $('recPg').innerHTML=h;LV.W=[...$('recPg').querySelectorAll('.w')];ro.classList.remove('hide','err');ro.classList.add('live');document.body.style.overflow='hidden';$('recPg').scrollTop=0;
   $('htDone').classList.add('hide');$('recTx').textContent='';stat();clearInterval(tmr);tmr=setInterval(stat,1000);
   try{history.pushState({tasmee:1},'');histOn=true}catch(e){}
   acc='';rcur='';recStop=false;recCancel=false;setTimeout(()=>{if(!ro.classList.contains('hide')&&LV&&LV.err==null&&!rec)try{startRec()}catch(e){recClose()}},SFX?1100:0)}
 const gotN=()=>LV.G.reduce((a,b)=>a+b,0);
 function stat(){const V=LV;if(!V)return;const got=gotN(),s=Math.floor((Date.now()-V.t0)/1000);
-  $('recSt').textContent=`الكلمات: ${ar(got)} من ${ar(V.E.length)}  •  الوقت: ${ar(String(Math.floor(s/60)).padStart(2,'0'))}:${ar(String(s%60).padStart(2,'0'))}`;$('recPi').style.width=got/V.E.length*100+'%'}
+  $('recSt').textContent=`الصفحة ${ar(V.page+1)} من ${ar(V.np)}  •  الكلمات: ${ar(got)} من ${ar(V.E.length)}  •  الوقت: ${ar(String(Math.floor(s/60)).padStart(2,'0'))}:${ar(String(s%60).padStart(2,'0'))}`;$('recPi').style.width=got/V.E.length*100+'%'}
+function showPage(k){const V=LV,pg=$('recPg');V.page=k;pg.classList.remove('flipIn','flipOut');pg.classList.add('flipOut');
+  setTimeout(()=>{pg.querySelectorAll('.pgx').forEach(d=>d.classList.toggle('act',+d.dataset.pg===k));pg.scrollTop=0;pg.classList.remove('flipOut');pg.classList.add('flipIn');setTimeout(()=>pg.classList.remove('flipIn'),520)},380)}
+function syncPage(i){const V=LV;if(V.PG&&V.PG[i]!==undefined&&V.PG[i]!==V.page)showPage(V.PG[i])}
 function follow(el){const pg=$('recPg'),r=el.getBoundingClientRect(),p=pg.getBoundingClientRect();if(r.bottom>p.bottom-90||r.top<p.top+30)pg.scrollTop+=r.top-p.top-p.height/3}
 function evalAlt(txt){const V=LV;const r=plainAr(txt.replace(/^\s*سورة\s+/,'')).split(' ').filter(Boolean);
   let r2=r;if(V.base===0&&MQ.test(plainAr(V.D[0]||'')))r2=merge(r);
@@ -1372,14 +1389,14 @@ function evalAlt(txt){const V=LV;const r=plainAr(txt.replace(/^\s*سورة\s+/,'
   return {g,miss,said:sh[miss],n:p.length}}
 function liveText(alts,final){const V=LV;if(V.err!=null)return;const ev=alts.map(evalAlt);
   const b=ev.reduce((a,x)=>(x.g>a.g||(x.g===a.g&&x.miss<0&&a.miss>=0))?x:a,ev[0]),g=b.g;
-  for(let i=V.base;i<g;i++)V.G[i]=1;
+  syncPage(Math.min(g,V.E.length-1));for(let i=V.base;i<g;i++)V.G[i]=1;
   V.W.forEach((w,i)=>w.classList.toggle('on',!!V.G[i]));
   stat();if(g>V.base)follow(V.W[Math.min(g,V.W.length-1)]);
   if(b.miss<0){if(g>=V.E.length){recStop=true;if(rec)rec.stop()}return}
   if(b.miss<b.n-1||final)liveErr(g,b.said)}
 function liveErr(g,said){const V=LV;V.err=g;recStop=true;try{rec&&rec.abort()}catch(e){}beep();
   $('recC').classList.remove('talk');ro.classList.remove('talking');ro.classList.add('err');const a=V.A[g];if(!V.errs.includes(a))V.errs.push(a);
-  V.W.forEach((w,i)=>{if(V.A[i]===a){w.classList.remove('on','fix');w.classList.add('bad')}});follow(V.W[g]);
+  syncPage(g);V.W.forEach((w,i)=>{if(V.A[i]===a){w.classList.remove('on','fix');w.classList.add('bad')}});follow(V.W[g]);
   $('recTx').innerHTML=`<div style="color:#ff6b6b;font-size:1.3rem;font-weight:700">لقد غلطت في الآية ${ar(a)}</div><div style="margin-top:.4rem">الأصل: <b style="color:var(--au)">${esc(V.ay[a-1])}</b></div><div class="mu">سنعيدك إلى بداية الآية…</div>`;
   $('recResume').textContent='تخطّي الآية';$('recResume').classList.remove('hide');$('recStop').classList.add('hide');
   clearTimeout(V.rt);V.rt=setTimeout(()=>goOn(false),4000)}
@@ -1389,7 +1406,7 @@ function goOn(skip){const V=LV;if(!V||V.err==null)return;clearTimeout(V.rt);cons
   else V.W.forEach((w,i)=>{if(V.A[i]===a){w.classList.remove('bad','on');V.G[i]=0}});
   V.err=null;ro.classList.remove('err');$('recResume').classList.add('hide');$('recStop').classList.remove('hide');
   if(nb<0){recClose();liveEnd();return}
-  V.base=nb;stat();$('recTx').textContent=skip?'تابع من الآية '+ar(V.A[nb]):'أعد قراءة الآية '+ar(a);follow(V.W[nb]);
+  V.base=nb;syncPage(nb);stat();$('recTx').textContent=skip?'تابع من الآية '+ar(V.A[nb]):'أعد قراءة الآية '+ar(a);follow(V.W[nb]);
   acc='';rcur='';recStop=false;recCancel=false;try{startRec()}catch(e){recClose()}}
 $('recResume').onclick=()=>goOn(true);
 function liveEnd(){const V=LV;if(!V)return;const got=Math.min(gotN(),V.E.length),p=Math.round(got/V.E.length*100);
@@ -1606,10 +1623,63 @@ document.querySelector('#tajweed').insertAdjacentHTML('beforeend',[
 ['الوقف',[['علامات الوقف','م: وقف لازم • لا: لا يوقف عليه • ج: جائز • قلى: الوقف أولى • صلى: الوصل أولى'],['الوقف على الساكن','يكون بالسكون، أو بالروم، أو بالإشمام في المضموم']]]
 ].map(g=>`<div class="card"><h3>${g[0]}</h3>${g[1].map(r=>`<div style="padding:.5rem 0;border-bottom:1px solid var(--bd)"><b style="color:var(--au)">${r[0]}</b><div>${r[1]}</div></div>`).join('')}</div>`).join(''));
 
-/* ---------- القوائم: مجموعات قابلة للطي + الرئيسية مقسّمة ---------- */
-(()=>{const NAV=[['الرئيسي',['dash','events','cal','conv']],['القرآن الكريم',['htest','quran','fav','tajweed','duas','asma']],['الأذكار والأحاديث',['adhkar','sunan','hadith','adab']],['الصلاة والعبادات',['prayer','ptrack','tasbih','qibla','mosque','fast']],['المكتبة الإسلامية',['library','pillars','learn','siyam','hajj']],['خططي',['khatma','sched']],['حسابي',['settings']]];
+
+
+/* ---------- مكتبة موسّعة: السيرة، الأنبياء، الأشهر، الفضائل، الرقية، الجمعة، العيد، الزكاة، أدعية السنة ---------- */
+const kv=a=>a.map(c=>`<div style="padding:.55rem 0;border-bottom:1px solid var(--bd)"><b style="color:var(--au)">${c[0]}</b><div>${c[1]}</div></div>`).join('');
+const kvCard=(t,a)=>`<div class="card"><h3>${t}</h3>${kv(a)}</div>`;
+mk('seerah',`<h2>السيرة النبوية والخلفاء الراشدون</h2><p class="help">أبرز المحطات في حياة النبي ﷺ بالتاريخ الهجري والميلادي التقريبي.</p>
+${kvCard('محطات من السيرة',[['مولد النبي ﷺ','عام الفيل، نحو ٥٧٠م، في مكة المكرمة'],['البعثة','وهو ابن أربعين سنة، نحو ٦١٠م، بنزول «اقرأ» في غار حراء'],['الدعوة الجهرية','بعد ثلاث سنوات من الدعوة السرية'],['الهجرة إلى المدينة','سنة ١ هـ (٦٢٢م)، وهي بداية التقويم الهجري'],['غزوة بدر','١٧ رمضان ٢ هـ'],['غزوة أحد','٣ هـ'],['غزوة الخندق','٥ هـ'],['صلح الحديبية','٦ هـ'],['فتح مكة','٨ هـ، في رمضان'],['حجة الوداع','١٠ هـ'],['وفاة النبي ﷺ','١٢ ربيع الأول ١١ هـ (٦٣٢م)']])}
+${kvCard('الخلفاء الراشدون',[['أبو بكر الصديق رضي الله عنه','١١ – ١٣ هـ'],['عمر بن الخطاب رضي الله عنه','١٣ – ٢٣ هـ'],['عثمان بن عفان رضي الله عنه','٢٣ – ٣٥ هـ'],['علي بن أبي طالب رضي الله عنه','٣٥ – ٤٠ هـ']])}
+<div class="card"><h3>العشرة المبشّرون بالجنة</h3><p style="margin:0;line-height:2.1">أبو بكر، عمر، عثمان، علي، طلحة، الزبير، عبد الرحمن بن عوف، سعد بن أبي وقاص، سعيد بن زيد، أبو عبيدة بن الجراح رضي الله عنهم.</p></div>`);
+mk('anbiya',`<h2>الأنبياء المذكورون في القرآن</h2><p class="help">خمسة وعشرون نبيًا ذُكروا بأسمائهم في القرآن الكريم. أولو العزم من الرسل: نوح وإبراهيم وموسى وعيسى ومحمد ﷺ.</p>
+${kvCard('الأنبياء عليهم السلام',[['آدم','أبو البشر، خلقه الله بيده'],['إدريس','ذُكر في القرآن صدّيقًا نبيًا'],['نوح','دعا قومه ألف سنة إلا خمسين عامًا، وصنع السفينة'],['هود','أُرسل إلى قوم عاد'],['صالح','أُرسل إلى ثمود، وآيته الناقة'],['إبراهيم','خليل الله، وبنى الكعبة مع ابنه إسماعيل'],['لوط','أُرسل إلى قومه'],['إسماعيل','ابن إبراهيم عليهما السلام'],['إسحاق','ابن إبراهيم وأبو يعقوب'],['يعقوب','أبو يوسف عليهما السلام'],['يوسف','قصته «أحسن القصص» في سورة يوسف'],['أيوب','مثال الصبر على البلاء'],['شعيب','أُرسل إلى أهل مدين'],['موسى','كليم الله، وأكثر الأنبياء ذكرًا في القرآن'],['هارون','أخو موسى ووزيره'],['ذو الكفل','ذُكر في القرآن من الصابرين'],['داود','أُوتي الزبور'],['سليمان','سُخّرت له الريح والجن'],['إلياس','ذُكر في القرآن من المرسلين'],['اليسع','ذُكر في القرآن من الأخيار'],['يونس','صاحب الحوت، وذو النون'],['زكريا','كفل مريم، ودعا ربه أن يرزقه الولد'],['يحيى','ابن زكريا عليهما السلام'],['عيسى','ابن مريم، كلمة الله ألقاها إلى مريم'],['محمد ﷺ','خاتم الأنبياء والمرسلين']])}`);
+mk('months',`<h2>الأشهر الهجرية</h2><p class="help">قال تعالى: ﴿إن عدة الشهور عند الله اثنا عشر شهرًا… منها أربعة حرم﴾ (التوبة ٣٦). والأشهر الحرم: ذو القعدة وذو الحجة ومحرم ورجب.</p>
+${kvCard('الاثنا عشر شهرًا',[['١. محرم','من الأشهر الحرم، وفيه يوم عاشوراء (١٠)'],['٢. صفر',''],['٣. ربيع الأول','فيه مولد النبي ﷺ وهجرته ووفاته'],['٤. ربيع الآخر',''],['٥. جمادى الأولى',''],['٦. جمادى الآخرة',''],['٧. رجب','من الأشهر الحرم'],['٨. شعبان','يُستحب الإكثار من الصيام فيه'],['٩. رمضان','شهر الصيام، وفيه نزل القرآن'],['١٠. شوال','فيه عيد الفطر، وصيام ست منه'],['١١. ذو القعدة','من الأشهر الحرم'],['١٢. ذو الحجة','من الأشهر الحرم، وفيه الحج ويوم عرفة وعيد الأضحى']])}`);
+mk('fadail',`<h2>فضائل سور القرآن وآياته</h2><p class="help">فضائل ثابتة في الأحاديث، مع ذكر من رواها.</p>
+${kvCard('فضائل مختارة',[['سورة الفاتحة','«أعظم سورة في القرآن» (رواه البخاري)'],['آية الكرسي','«أعظم آية في كتاب الله» (رواه مسلم)'],['آخر آيتين من البقرة','«من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه» (متفق عليه)'],['سورة الإخلاص','«تعدل ثلث القرآن» (رواه البخاري)'],['المعوذتان','«ما تعوّذ المتعوّذون بمثلهما» (رواه النسائي)'],['سورة الملك','«شفعت لصاحبها حتى غُفر له» (رواه أبو داود والترمذي)'],['سورة الكهف','يُستحب قراءتها يوم الجمعة، وجاء فيها حديث صححه الألباني']])}`);
+mk('ruqya',`<h2>الرقية الشرعية والتحصين</h2><p class="help">أذكار وآيات ثبتت في الكتاب والسنة. الشفاء بيد الله، ولا يغني هذا عن مراجعة الطبيب.</p>
+${cardsOf([['من القرآن','قراءة الفاتحة، وآية الكرسي، والإخلاص والمعوذتين. وقراءة الإخلاص والمعوذتين ثلاثًا صباحًا ومساءً «تكفيك من كل شيء» (رواه أبو داود والترمذي).'],
+['«بسم الله الذي لا يضر مع اسمه شيء…»','«بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم» ثلاث مرات (رواه أبو داود والترمذي).'],
+['التعوّذ بكلمات الله','«أعوذ بكلمات الله التامات من شر ما خلق» (رواه مسلم).'],
+['للمريض','«اللهم رب الناس، أذهب الباس، اشفِ أنت الشافي، لا شفاء إلا شفاؤك، شفاءً لا يغادر سقمًا» (متفق عليه).'],
+['عند الألم','يضع يده على موضع الألم ويقول «بسم الله» ثلاثًا، ثم يقول سبع مرات: «أعوذ بالله وقدرته من شر ما أجد وأحاذر» (رواه مسلم).']])}`);
+mk('jumua',`<h2>يوم الجمعة</h2><p class="help">سيد الأيام. هذه سننه وآدابه.</p>${cardsOf([['سنن يوم الجمعة',['الغسل والتطيّب ولبس أحسن الثياب','السواك','التبكير إلى المسجد','الإنصات للخطبة وعدم اللغو (متفق عليه)','قراءة سورة الكهف','الإكثار من الصلاة على النبي ﷺ','الدعاء: ففي الجمعة ساعة لا يوافقها عبد مسلم يسأل الله شيئًا إلا أعطاه (متفق عليه)، واختُلف في تحديدها']]])}`);
+mk('eid',`<h2>العيدان</h2><p class="help">عيد الفطر وعيد الأضحى، وأحكامهما وسننهما.</p>${cardsOf([
+['تكبير العيد','«الله أكبر الله أكبر، لا إله إلا الله، والله أكبر الله أكبر ولله الحمد»'],
+['سنن العيد',['الغسل والتجمّل ولبس أحسن الثياب','الأكل قبل الذهاب في عيد الفطر (تمرات وترًا)، وفي عيد الأضحى الأكل بعد الصلاة','الذهاب إلى المصلى ماشيًا إن تيسّر ومخالفة الطريق','التهنئة: «تقبّل الله منا ومنكم»']],
+['صلاة العيد','ركعتان بلا أذان ولا إقامة، وتُصلّى قبل الخطبة.']])}`);
+mk('zakat',`<h2>الزكاة والصدقة</h2><p class="help">للحساب الدقيق لزكاة مالك راجع جهة موثوقة أو عالمًا، فالأنصبة تتغيّر بتغيّر الأسعار.</p>${cardsOf([
+['الزكاة','الركن الثالث من أركان الإسلام، قال تعالى: ﴿خذ من أموالهم صدقة تطهرهم وتزكيهم بها﴾ (التوبة ١٠٣).'],
+['مستحقو الزكاة (التوبة ٦٠)',['الفقراء','المساكين','العاملون عليها','المؤلفة قلوبهم','في الرقاب','الغارمون','في سبيل الله','ابن السبيل']],
+['شروط وجوبها','الإسلام، وملك النصاب، وحولان الحول (إلا الزروع والثمار).'],
+['زكاة الفطر','صاع من طعام عن كل فرد، وتُخرج قبل صلاة العيد (متفق عليه).'],
+['الصدقة','«ما نقص مال من صدقة» (رواه مسلم). و«الصدقة تطفئ الخطيئة كما يطفئ الماء النار» (رواه الترمذي).']])}`);
+mk('duasn',`<h2>أدعية من السنة النبوية</h2><p class="help">أدعية مأثورة بحسب المناسبة، مع ذكر من رواها.</p>${kvCard('حسب المناسبة',[
+['سيد الاستغفار','«اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت» (رواه البخاري)'],
+['الاستخارة','«اللهم إني أستخيرك بعلمك، وأستقدرك بقدرتك، وأسألك من فضلك العظيم، فإنك تقدر ولا أقدر، وتعلم ولا أعلم، وأنت علّام الغيوب. اللهم إن كنت تعلم أن هذا الأمر خير لي في ديني ومعاشي وعاقبة أمري فاقدره لي ويسّره لي ثم بارك لي فيه، وإن كنت تعلم أنه شر لي في ديني ومعاشي وعاقبة أمري فاصرفه عني واصرفني عنه واقدر لي الخير حيث كان ثم أرضني به» (رواه البخاري)'],
+['عند الكرب','«لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم» (متفق عليه)'],
+['الهم والحزن','«اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال» (رواه البخاري)'],
+['السفر','«سبحان الذي سخّر لنا هذا وما كنا له مقرنين، وإنا إلى ربنا لمنقلبون» (الزخرف ١٣–١٤، وهو في حديث رواه مسلم)'],
+['دخول الخلاء والخروج منه','«بسم الله، اللهم إني أعوذ بك من الخبث والخبائث» (متفق عليه). وعند الخروج: «غفرانك» (رواه أبو داود والترمذي)'],
+['عيادة المريض','«لا بأس، طهور إن شاء الله» (رواه البخاري)'],
+['عند المطر','«اللهم صيّبًا نافعًا» (رواه البخاري)'],
+['كفارة المجلس','«سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك» (رواه أبو داود والترمذي)']])}`);
+Object.assign(HI,{seerah:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',anbiya:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z',months:'M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z',fadail:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',ruqya:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4',jumua:'M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6',eid:'M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5zM5 17l.8 2.2L8 20l-2.2.8L5 23l-.8-2.2L2 20l2.2-.8z',zakat:'M12 3v18M16 7c0-2-2-3-4-3s-4 1-4 3 2 3 4 3 4 1 4 3-2 3-4 3-4-1-4-3',duasn:HI.duas});
+const NP=[['seerah','السيرة والخلفاء الراشدون','أحداث وتواريخ'],['anbiya','الأنبياء في القرآن','٢٥ نبيًا'],['months','الأشهر الهجرية','الاثنا عشر شهرًا'],['fadail','فضائل السور والآيات','من الأحاديث'],['ruqya','الرقية الشرعية','آيات وأذكار'],['jumua','يوم الجمعة','سنن وآداب'],['eid','العيدان','سنن وأحكام'],['zakat','الزكاة والصدقة','الأصناف والشروط'],['duasn','أدعية من السنة','حسب المناسبة']];
+NP.forEach(p=>{const h=document.querySelector('#'+p[0]+' h2');if(h)h.insertAdjacentHTML('afterbegin',ic(HI[p[0]]));
+  const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(HI[p[0]])+p[1];$('out').before(b);$('tiles').insertAdjacentHTML('beforeend',`<button data-p="${p[0]}">${ic(HI[p[0]])}${p[1]}</button>`);
+  document.querySelector('.libG').insertAdjacentHTML('beforeend',`<button class="lib" data-p="${p[0]}">${ic(HI[p[0]])}<b>${p[1]}</b><small>${p[2]}</small></button>`)});
+
+/* ---------- حركة طبيعية: تموّج الأزرار ---------- */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||b.id==='tsBtn'||b.closest('.rdBar'))return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),x=document.createElement('span');x.className='rip';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(x);setTimeout(()=>x.remove(),600)},true);
+
+/* ---------- ترتيب القوائم والرئيسية ---------- */
+(()=>{const NAV=[['الرئيسي',['dash','events','cal','conv']],['القرآن الكريم',['htest','quran','fav','tajweed','duas','asma','fadail']],['الأذكار والأحاديث',['adhkar','sunan','hadith','duasn','ruqya','adab']],['الصلاة والعبادات',['prayer','ptrack','tasbih','qibla','mosque','fast','jumua','eid','zakat']],['المكتبة الإسلامية',['library','pillars','learn','siyam','hajj','seerah','anbiya','months']],['خططي',['khatma','sched']],['حسابي',['settings']]];
   const nv2=$('nav'),out=$('out'),B={};nv2.querySelectorAll('button[data-p]').forEach(b=>B[b.dataset.p]=b);nv2.querySelectorAll('.grp').forEach(g=>g.remove());
-  const used=new Set();NAV.forEach(([t,ids],gi)=>{const g=document.createElement('div');g.className='grp';g.textContent=t;out.before(g);ids.forEach(id=>{if(B[id]){out.before(B[id]);used.add(id)}})});
+  const used=new Set();NAV.forEach(([t,ids])=>{const g=document.createElement('div');g.className='grp';g.textContent=t;out.before(g);ids.forEach(id=>{if(B[id]){out.before(B[id]);used.add(id)}})});
   Object.keys(B).filter(k=>!used.has(k)).forEach(k=>out.before(B[k]));
   const T=$('tiles'),m={};[...T.querySelectorAll('button')].forEach(b=>{if(!m[b.dataset.p])m[b.dataset.p]=b});T.innerHTML='';T.classList.remove('tiles');
   [1,2,3,4,5,0].forEach(i=>{const [t,ids]=NAV[i],bs=ids.map(id=>m[id]).filter(Boolean);if(!bs.length)return;const h=document.createElement('h3');h.className='tg';h.textContent=i===0?'أدوات':t;const d=document.createElement('div');d.className='tiles';bs.forEach(b=>{d.appendChild(b);delete m[b.dataset.p]});T.append(h,d)});
