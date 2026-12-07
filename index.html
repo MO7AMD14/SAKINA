@@ -86,10 +86,8 @@ nav{width:260px;padding:1rem;position:sticky;top:0;height:100vh;overflow:auto;di
 .brand{display:flex;gap:.6rem;align-items:center;font-weight:800;font-size:1.6rem;color:var(--au);margin-bottom:.8rem}.brand img{width:40px;border-radius:10px}
 nav .grp{font-size:.78rem;color:var(--mu);margin:.8rem .4rem .2rem;font-weight:600}
 nav button{display:flex;align-items:center;gap:.7rem;width:100%;background:transparent;text-align:right;color:var(--mu);box-shadow:none;font-weight:600;padding:.5rem .8rem}
-nav button:hover:not(:disabled){background:var(--card);transform:none!important;box-shadow:none;color:var(--tx)}
-nav button:active{transform:none!important;box-shadow:none!important}
-nav button{flex:0 0 auto;min-height:42px;transition:background-color .15s,color .15s,border-color .15s}
-nav button.on{background:rgba(236,188,88,.09);color:var(--au);border-inline-start:3px solid var(--au);padding-inline-start:calc(.8rem - 3px)}
+nav button:hover:not(:disabled){background:var(--card);transform:none;box-shadow:none;color:var(--tx)}
+nav button.on{background:linear-gradient(135deg,var(--lap),var(--pri));color:#fff}
 main{flex:1;padding:1.5rem;max-width:1000px;margin:auto;width:100%;min-width:0}
 .pg.in{animation:rise .45s both}
 .pg.in .card,.pg.in .grid>*{animation:rise .55s both}
@@ -158,7 +156,7 @@ main{flex:1;padding:1.5rem;max-width:1000px;margin:auto;width:100%;min-width:0}
 label,.grid>*{min-width:0}input,select,textarea{max-width:100%}
 input[type=date],input[type=time]{min-height:46px;-webkit-appearance:none;appearance:none;text-align:right}
 main{padding-top:3.6rem!important}
-#topAv{position:fixed;top:max(.65rem,env(safe-area-inset-top));right:.8rem;left:auto;z-index:121;width:46px;height:46px;min-height:0!important;padding:0;border-radius:50%;border:2px solid var(--au);background:var(--bg2);overflow:hidden;display:grid;place-items:center;box-shadow:var(--sh)}
+#topAv{position:fixed;top:max(.7rem,env(safe-area-inset-top));left:.8rem;z-index:50;width:46px;height:46px;min-height:0!important;padding:0;border-radius:50%;border:2px solid var(--au);background:var(--bg2);overflow:hidden;display:grid;place-items:center;box-shadow:var(--sh)}
 #topAv img{width:100%;height:100%;object-fit:cover;display:none}#topAv.has img{display:block}#topAv.has #topAvPh{display:none}#topAvPh{color:var(--au);display:grid}
 .avRow{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.avRow>div{flex:1;min-width:200px}.avRow input{margin:0 0 .6rem}.avatar{margin:0!important}
 .cal div{background:var(--card);transition:.2s}.cal div:not(.h):not([style]):hover{border-color:var(--pri);transform:translateY(-2px)}
@@ -243,8 +241,6 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(4%,-3%) scale(1.12)}}
 .tiles button .ic{transition:transform .3s}.tiles button:hover .ic{transform:translateY(-3px) scale(1.15)}
 h2 .ic{width:28px;height:28px;color:var(--au);vertical-align:-5px;margin-inline-end:.5rem}
-#tfBox{position:fixed!important;left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:82vh;overflow:auto;margin:0!important;z-index:140;border-radius:22px;box-shadow:0 18px 70px rgba(0,0,0,.55);background:var(--bg2)!important;animation:rise .3s both}
-body.tfOpen #abar{display:none!important}
 .recC{position:relative}
 .recC::before,.recC::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(63,193,176,.8);opacity:0;pointer-events:none}
 .recC.talk::before{animation:rip 1.3s ease-out infinite}.recC.talk::after{animation:rip 1.3s ease-out .65s infinite}
@@ -283,35 +279,17 @@ body.tfOpen #abar{display:none!important}
 .hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.5rem}
 .hm button{padding:.5rem .4rem;font-size:.92rem;text-align:right;background:var(--card);border:1px solid var(--bd);color:var(--tx)}
 .hm button.s1{border-color:var(--au);background:rgba(236,188,88,.2)}.hm button.s2{background:linear-gradient(135deg,var(--lap),var(--pri));color:#fff;border-color:transparent}
-
-/* تحسينات واجهة سَكينة */
-/* أدوات الهاتف فقط: زر المزيد وصورة الحساب، بلا زر منزل أو رجوع */
-#skTopNav{display:none}
-#skTopNav button{pointer-events:auto;min-width:46px;height:46px;padding:0 .75rem;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:.45rem;background:var(--bg2);color:var(--au);border:1px solid var(--bd);box-shadow:var(--sh)}
-#skTopNav .ic{width:24px;height:24px}
-#skMenuBtn{font-weight:800}
-#skBackBtn{display:none!important}
-#topAv{cursor:pointer;display:none}
-#bnav{display:none!important;visibility:hidden!important;pointer-events:none!important}
-main{padding-top:1.5rem!important}
-#nav{z-index:150;overscroll-behavior:contain;scrollbar-gutter:stable}
-#ov{z-index:145}
-@media(min-width:801px){#skTopNav,#topAv{display:none!important}nav{position:sticky;top:0;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}main{padding-top:1.5rem!important}}
-#tfBackdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:139}#tfBackdrop.on{display:block}
-#tfBox .row{flex-wrap:wrap;gap:.4rem}
-#tfBox #tfAy{padding:1rem;margin:.7rem 0;border:1px solid var(--bd);border-radius:14px;background:var(--card);font-family:'Amiri Quran','Amiri',serif;font-size:1.5rem;line-height:2.2}
-#tfBox #tfTx{padding:.2rem .2rem 1rem}
+.themeTop{display:none!important}
+#recHeard{display:none;min-height:1.4rem;text-align:center;font-size:.95rem;color:var(--pri);padding:0 1rem}#recOv.live #recHeard{display:block}
+#tfBox{display:block;margin:.9rem 0;font-family:'Tajawal',sans-serif;font-size:1rem;line-height:1.9;text-align:right;font-weight:400;word-spacing:normal;cursor:default;background:var(--bg2)!important;border:1px solid var(--au)}
+#tfBox .tx{font-size:1.05rem}#tfBox #tfAy{font-family:var(--qfam,'Amiri Quran'),serif;font-size:1.25rem;line-height:2.2}
+#tbMenu,#tbBack{display:none}
 @media(max-width:800px){
- #skTopNav{display:flex;position:fixed;top:max(.65rem,env(safe-area-inset-top));left:.7rem;right:auto;z-index:160;align-items:center;gap:.5rem;pointer-events:none}
- #skMenuBtn{min-width:46px;width:46px;padding:0!important}
- #skMenuBtn span{display:none}
- #topAv{display:grid!important;position:fixed;top:max(.65rem,env(safe-area-inset-top));left:4.2rem;right:auto;z-index:160;width:46px;height:46px;min-height:0!important;padding:0;border-radius:50%;border:2px solid var(--au);background:var(--bg2);overflow:hidden;place-items:center;box-shadow:var(--sh)}
- main{padding:4.4rem .8rem 2rem!important}
+ #tbMenu,#tbBack{display:grid;place-items:center;position:fixed;top:max(.7rem,env(safe-area-inset-top));width:46px;height:46px;min-height:0!important;padding:0;border-radius:50%;z-index:50;background:var(--bg2);border:1px solid var(--bd);color:var(--tx);box-shadow:var(--sh)}
+ #tbMenu{left:.6rem}#tbBack{right:.6rem}#tbBack.hid{display:none!important}
+ #topAv{left:3.7rem!important}#topNm{left:7.4rem!important}
  #bnav{display:none!important}
- #abar{bottom:1rem}
- #tfBox{width:94vw;max-height:84dvh;padding:1rem!important}#tfBox .row button{font-size:.86rem;padding:.4rem .6rem}
 }
-
 </style>
 </head>
 <body>
@@ -328,17 +306,17 @@ if(!window.__ready){document.getElementById('authV').classList.remove('hide');va
 
 <div id="authV" class="hide">
   <svg class="bgstar" viewBox="-100 -100 200 200" style="color:var(--au)"><use href="#star"/></svg>
+  <button class="alt themeTop thBtn"></button>
   <div class="box">
     <img src="icon-48.png" width="48" height="48" alt="">
     <h1>سَكينة</h1><p class="mu" style="text-align:center;margin:0">رفيقك اليومي للصلاة والقرآن والحفظ</p>
     <div class="tabs"><button id="tLogin">تسجيل الدخول</button><button id="tReg" class="alt">إنشاء حساب</button></div>
-    <label>اسمك الذي سيظهر في المنصة<input id="displayName" type="text" maxlength="32" autocomplete="name" placeholder="مثال: مُحَمَّد"></label>
     <label>البريد الإلكتروني<input id="em" type="email" autocomplete="email" dir="ltr"></label>
     <label>كلمة المرور<input id="pw" type="password" autocomplete="current-password" dir="ltr"></label>
     <label id="pw2w" class="hide">تأكيد كلمة المرور<input id="pw2" type="password" dir="ltr"></label>
+    <label id="nmW" class="hide">الاسم (اختياري)<input id="regNm" maxlength="24" placeholder="يمكنك كتابته بالحركات"></label>
     <button id="goAuth" style="width:100%">دخول</button>
-    <button id="guestIn" class="alt" style="width:100%;margin-top:.55rem">الدخول كضيف — تجربة سريعة</button>
-    <p class="mu" style="text-align:center;margin:.45rem 0 0">حساب الضيف يُنشأ تلقائيًا ويحفظ تقدّمك على هذا الجهاز ما دمت تستخدم المتصفح نفسه.</p>
+    <button id="goGuest" class="alt" style="width:100%;margin-top:.6rem">الدخول كضيف</button>
     <p class="mu" style="text-align:center"><a href="#" id="forgot" style="color:var(--au)">نسيت كلمة المرور؟</a></p>
   </div>
 <section class="pubInfo" aria-label="عن سَكينة">
@@ -356,6 +334,7 @@ if(!window.__ready){document.getElementById('authV').classList.remove('hide');va
 
 <div id="verifyV" class="hide">
   <svg class="bgstar" viewBox="-100 -100 200 200" style="color:var(--pri)"><use href="#star"/></svg>
+  <button class="alt themeTop thBtn"></button>
   <div class="box"><h1>أكّد بريدك الإلكتروني</h1>
   <p>أرسلنا رابط التحقق إلى <b id="vmail" dir="ltr"></b>. افتح الرابط ثم اضغط «تحققت».</p>
   <div class="row"><button id="vCheck">تحققت</button><button id="vResend" class="alt">إعادة الإرسال</button><button id="vOut" class="alt">خروج</button></div></div>
@@ -489,7 +468,7 @@ if(!window.__ready){document.getElementById('authV').classList.remove('hide');va
 <section id="settings" class="pg hide">
   <h2>الإعدادات</h2>
   <div class="card"><h3>المظهر</h3><button class="alt thBtn"></button></div>
-  <div class="card"><h3>الحساب</h3><p dir="ltr" id="sMail"></p><p class="mu" id="guestInfo">يمكنك إنشاء حساب دائم لاحقًا للاحتفاظ بتقدمك.</p><div class="row"><button id="chgPw" class="alt">إرسال رابط تغيير كلمة المرور</button><button id="out2" class="del">تسجيل الخروج</button></div></div>
+  <div class="card"><h3>الحساب</h3><p dir="ltr" id="sMail"></p><div class="row"><button id="chgPw" class="alt">إرسال رابط تغيير كلمة المرور</button><button id="out2" class="del">تسجيل الخروج</button></div></div>
 </section>
 </main>
 <div id="bnav"></div>
@@ -498,12 +477,12 @@ if(!window.__ready){document.getElementById('authV').classList.remove('hide');va
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,setPersistence,browserLocalPersistence,createUserWithEmailAndPassword,sendEmailVerification,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,signInAnonymously,EmailAuthProvider,linkWithCredential} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,setPersistence,browserLocalPersistence,createUserWithEmailAndPassword,sendEmailVerification,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getDatabase,ref,get,set,update,push,remove,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig={apiKey:"AIzaSyB8g8hXLDxvRCc9WjYte7RdmwrGSURTCqg",authDomain:"sakina-b9408.firebaseapp.com",projectId:"sakina-b9408",storageBucket:"sakina-b9408.firebasestorage.app",messagingSenderId:"514270315078",databaseURL:"https://sakina-b9408-default-rtdb.firebaseio.com",appId:"1:514270315078:web:c99e409036784c5ad00047",measurementId:"G-GWHEB2PS5V"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
-const persistenceReady=setPersistence(auth,browserLocalPersistence).catch(e=>{console.warn('Firebase persistence:',e);});
+setPersistence(auth,browserLocalPersistence).catch(()=>{});
 const rf=(...p)=>ref(db,p.join('/'));
 const getVal=async r=>{const s=await get(r);return {exists:()=>s.exists(),val:()=>s.val()}};
 const items=async n=>{const s=await get(rf('users',U.uid,n)),a=[];s.forEach(c=>{a.push({id:c.key,...c.val()})});return a};
@@ -535,7 +514,7 @@ window.skPrompt=(m,v,area)=>window.skAsk(m,{input:area?'area':'line',val:v,ok:'�
 const f12=hm=>{let [h,m]=String(hm).slice(0,5).split(':').map(Number);const s=h>=12?'م':'ص';h=h%12||12;return `${h}:${pad(m)} ${s}`};
 let U,uref,S={},P=null,W=[],curN=0,curAy=[],selA=0,lastFire={};
 function toast(m,err){const t=$('toast');t.textContent=m;t.className='show'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',3500)}
-const EM={'auth/invalid-email':'البريد غير صالح','auth/email-already-in-use':'البريد مسجل من قبل','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)','auth/invalid-credential':'بيانات الدخول غير صحيحة','auth/user-not-found':'الحساب غير موجود','auth/wrong-password':'كلمة المرور غير صحيحة','auth/too-many-requests':'محاولات كثيرة، حاول لاحقًا','auth/network-request-failed':'لا يوجد اتصال بالإنترنت'};
+const EM={'auth/invalid-email':'البريد غير صالح','auth/email-already-in-use':'البريد مسجل من قبل','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)','auth/invalid-credential':'بيانات الدخول غير صحيحة','auth/user-not-found':'الحساب غير موجود','auth/wrong-password':'كلمة المرور غير صحيحة','auth/too-many-requests':'محاولات كثيرة، حاول لاحقًا','auth/network-request-failed':'لا يوجد اتصال بالإنترنت','auth/operation-not-allowed':'فعّل الدخول كضيف (Anonymous) من Firebase ← Authentication ← Sign-in method'};
 const emsg=e=>/PERMISSION_DENIED/i.test(e.message||'')?'ليس لديك صلاحية — راجع قواعد Realtime Database':(EM[e.code]||('تعذّر التنفيذ: '+(e.code||e.message)));
 async function safe(fn,ok){try{const r=await fn();if(ok)toast(ok);return r}catch(e){toast(navigator.onLine?emsg(e):'لا يوجد اتصال بالإنترنت',1)}}
 const show=id=>['authV','verifyV','app'].forEach(v=>$(v).classList.toggle('hide',v!==id));
@@ -557,11 +536,10 @@ const IC={
  goals:'M5 21V4M5 4h12l-2 4 2 4H5',notes:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',stats:'M4 20V10M10 20V4M16 20v-8M22 20H2',
  settings:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',out:'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',more:'M4 6h16M4 12h16M4 18h16',sched:'M4 5h16v15H4zM4 10h16M10 10v10',zakat:'M12 3v18M7 8c0-2 2-3 5-3s5 1 5 3-2 3-5 3-5 1-5 3 2 3 5 3 5-1 5-3'};
 const MENU=[['الرئيسي',[['dash','الرئيسية'],['prayer','مواقيت الصلاة'],['cal','التقويم']]],
- ['القرآن الكريم',[['quran','المصحف'],['fav','الآيات المفضلة'],['wird','الورد اليومي'],['khatma','خطط الختمة'],['hifz','الحفظ والمراجعة'],['hifzmap','خريطة الحفظ'],['loop','الاستماع المتتابع'],['tajweed','أحكام التجويد'],['fadail','فضائل السور والآيات'],['duas','أدعية من القرآن'],['duasn','أدعية من السنة']]],
- ['الأذكار والسنة',[['adhkar','الأذكار والأدعية'],['hadith','الأحاديث']]],
+ ['القرآن والعلم',[['quran','المصحف'],['fav','الآيات المفضلة'],['adhkar','الأذكار والأدعية'],['hadith','الأحاديث']]],
  ['العبادات',[['sched','جدولي الأسبوعي'],['khatma','خطط الختمة']]],
  ['حسابي',[['settings','الإعدادات']]]];
-const icon=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${IC[k]||IC.quran}"/></svg>`;
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
 const LBL=Object.fromEntries(MENU.flatMap(g=>g[1]));
 $('nav').innerHTML=`<div class="brand"><img src="icon-48.png" alt="">سَكينة</div>`+MENU.map(g=>`<div class="grp">${g[0]}</div>`+g[1].map(i=>`<button data-p="${i[0]}">${icon(i[0])}${i[1]}</button>`).join('')).join('')+`<button id="out" class="alt" style="margin-top:auto">${icon('out')}تسجيل الخروج</button>`;
 $('bnav').innerHTML=['dash','prayer','quran','sched'].map(k=>`<button data-p="${k}">${icon(k)}${LBL[k].replace('مواقيت ','')}</button>`).join('')+`<button id="moreB">${icon('more')}المزيد</button>`;
@@ -570,15 +548,16 @@ const drawer=o=>{$('nav').classList.toggle('open',o);$('ov').classList.toggle('o
 $('moreB').onclick=()=>drawer(true);$('ov').onclick=()=>drawer(false);
 
 /* ---------- المصادقة ---------- */
-let mode='login',pendingName='';
-function setMode(m){mode=m;$('pw2w').classList.toggle('hide',m!=='reg');$('goAuth').textContent=m==='reg'?'إنشاء الحساب':'دخول';$('tLogin').className=m==='login'?'':'alt';$('tReg').className=m==='reg'?'':'alt'}
+let mode='login';
+function setMode(m){mode=m;$('pw2w').classList.toggle('hide',m!=='reg');$('nmW').classList.toggle('hide',m!=='reg');$('goAuth').textContent=m==='reg'?'إنشاء الحساب':'دخول';$('tLogin').className=m==='login'?'':'alt';$('tReg').className=m==='reg'?'':'alt'}
 $('tLogin').onclick=()=>setMode('login');$('tReg').onclick=()=>setMode('reg');
-$('goAuth').onclick=async()=>{await persistenceReady;const e=$('em').value.trim(),p=$('pw').value,n=$('displayName').value.trim();
+$('goAuth').onclick=async()=>{const e=$('em').value.trim(),p=$('pw').value;
   if(!e||!p)return toast('أدخل البريد وكلمة المرور',1);
-  if(mode==='reg'){if(!n)return toast('اكتب اسمك أولًا',1);if(p.length<6)return toast('كلمة المرور 6 أحرف على الأقل',1);if(p!==$('pw2').value)return toast('كلمتا المرور غير متطابقتين',1);pendingName=n;
+  if(mode==='reg'){if(p.length<6)return toast('كلمة المرور 6 أحرف على الأقل',1);if(p!==$('pw2').value)return toast('كلمتا المرور غير متطابقتين',1);
+    try{localStorage.setItem('sk_pend_nm',($('regNm').value||'').trim())}catch(x){}
     await safe(()=>createUserWithEmailAndPassword(auth,e,p),'تم إنشاء الحساب')}
-  else {pendingName=n;await safe(()=>signInWithEmailAndPassword(auth,e,p))}};
-$('guestIn').onclick=async()=>{await persistenceReady;const n=$('displayName').value.trim();if(!n)return toast('اكتب اسمك للدخول كضيف',1);pendingName=n;await safe(()=>signInAnonymously(auth),'أهلًا بك في سَكينة — دخلت كضيف')};
+  else await safe(()=>signInWithEmailAndPassword(auth,e,p))};
+$('goGuest').onclick=()=>safe(()=>signInAnonymously(auth));
 $('forgot').onclick=async ev=>{ev.preventDefault();const e=$('em').value.trim();if(!e)return toast('اكتب بريدك أولًا',1);await safe(()=>sendPasswordResetEmail(auth,e),'أرسلنا رابط استعادة كلمة المرور')};
 $('vResend').onclick=()=>safe(()=>sendEmailVerification(auth.currentUser),'أُعيد إرسال رسالة التحقق');
 $('vCheck').onclick=async()=>{await safe(()=>auth.currentUser.reload());if(auth.currentUser.emailVerified){await auth.currentUser.getIdToken(true);boot(auth.currentUser)}else toast('لم يتم التأكيد بعد',1)};
@@ -593,11 +572,10 @@ onAuthStateChanged(auth,async u=>{window.__ready=1;U=u;
 async function boot(u){
   U=u;uref=rf('users',u.uid,'profile');
   const s=await safe(()=>getVal(uref));if(!s)return show('authV');
-  if(!s.exists()){S={theme:curTheme(),completed:[],method:'10',city:'Doha',country:'Qatar',vol:.7,adMode:'adhan',reciter:'ar.minshawi',name:pendingName||''};await safe(()=>set(uref,{...S,email:u.email||null,isGuest:!!u.isAnonymous,createdAt:Date.now()}))}else S=s.val();
-  if(pendingName && !S.name){S.name=pendingName;await safe(()=>update(uref,{name:pendingName,isGuest:!!u.isAnonymous}))}pendingName='';
+  if(!s.exists()){S={theme:curTheme(),completed:[],method:'10',city:'Doha',country:'Qatar',vol:.7,adMode:'adhan',reciter:'ar.minshawi'};await safe(()=>set(uref,{...S,email:u.email,createdAt:Date.now()}))}else S=s.val();
   S.completed=S.completed||[];
   applyTheme(S.theme||curTheme());
-  $('city').value=S.city||'Doha';$('country').value=S.country||'Qatar';$('method').value=S.method||'10';$('nOn').checked=!!S.notify;$('sMail').textContent=u.isAnonymous?'حساب ضيف — لا يوجد بريد إلكتروني':(u.email||'حساب مسجّل');$('guestInfo').textContent=u.isAnonymous?'بيانات الضيف مرتبطة بمعرّف Firebase لهذا المتصفح. ستعود عند فتح الموقع من المتصفح نفسه ما دامت بياناته محفوظة. حوّل الحساب إلى دائم من الإعدادات لحمايته من الضياع.':'حسابك مرتبط ببريد إلكتروني، ويمكنك تسجيل الدخول به من جهاز آخر.';
+  $('city').value=S.city||'Doha';$('country').value=S.country||'Qatar';$('method').value=S.method||'10';$('nOn').checked=!!S.notify;$('sMail').textContent=u.email;
   $('vol').value=S.vol??.7;$('adMode').value=S.adMode||'adhan';$('reciter').value=S.reciter||'ar.minshawi';
   const f=S.qfont||'Amiri Quran';$('qFont').value=f;document.documentElement.style.setProperty('--qfam',`'${f}'`);
   if(S.qsize){$('fs').value=S.qsize;document.documentElement.style.setProperty('--qf',S.qsize+'px')}
@@ -605,16 +583,11 @@ async function boot(u){
   items('dailyWird').then(x=>W=x).catch(()=>{});
 }
 const save=p=>{Object.assign(S,p);return safe(()=>update(uref,p))};
-function go(p,opts={}){if(!document.getElementById(p)?.classList.contains('pg'))return;
-  const stack=window.__sakinaPageStack||(window.__sakinaPageStack=[]),prior=window.__sakinaCurrentPage||'dash';
-  if(p!==prior&&!opts.fromBack&&prior)stack.push(prior);
-  window.__sakinaCurrentPage=p;
-  $$('.pg').forEach(x=>{const on=x.id===p;x.classList.toggle('hide',!on);x.classList.remove('in');if(on){void x.offsetWidth;x.classList.add('in')}});
-  $$('nav button[data-p],#bnav button[data-p]').forEach(b=>{const active=b.dataset.p===p;b.classList.toggle('on',active);b.setAttribute('aria-current',active?'page':'false')});drawer(false);$('abar').classList.remove('on');window.scrollTo({top:0});
+function go(p){$$('.pg').forEach(x=>{const on=x.id===p;x.classList.toggle('hide',!on);x.classList.remove('in');if(on){void x.offsetWidth;x.classList.add('in')}});
+  $$('nav button[data-p],#bnav button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));drawer(false);$('abar').classList.remove('on');window.scrollTo({top:0});
   ({dash:renderDash,wird:renderWird,khatma:()=>{renderKPrev();renderKhatma()},hifz:renderHifz,cal:renderCal,fav:renderFav,goals:renderGoals,notes:renderNotes,adhkar:loadAdhkar,hadith:loadHadith,quran:()=>{if(!curN)openSurah(S.last?.s||1,S.last?.a)}})[p]?.()}
-window.__sakinaGo=go;
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;if(b.closest('#nav')&&!b.matches('#nav button[data-p]'))return;e.stopPropagation();go(b.dataset.p)});
-$('chgPw').onclick=()=>U?.isAnonymous?toast('حساب الضيف لا يملك بريدًا. أنشئ حسابًا دائمًا للاحتفاظ بالتقدم.'):safe(()=>sendPasswordResetEmail(auth,U.email),'أرسلنا رابط تغيير كلمة المرور إلى بريدك');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)go(b.dataset.p)});
+$('chgPw').onclick=()=>safe(()=>sendPasswordResetEmail(auth,U.email),'أرسلنا رابط تغيير كلمة المرور إلى بريدك');
 
 /* ---------- الرئيسية ---------- */
 async function renderDash(){
@@ -1178,8 +1151,8 @@ async function decorate(box,kind){
 <script type="module">
 /* SAKINA More: خط موحد + صورة بروفايل + تفسير الآيات + جدول أسبوعي */
 import {getApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,EmailAuthProvider,linkWithCredential} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getDatabase,ref,get,set,update} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase,ref,get,set} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const auth=getAuth(getApp()),db=getDatabase(getApp());
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const R=(...p)=>ref(db,['users',auth.currentUser.uid,...p].join('/'));
@@ -1219,26 +1192,24 @@ const abar=$('abar');
 const tb=document.createElement('button');tb.className='gold';tb.textContent='تفسير';abar.prepend(tb);
 const tf=document.createElement('div');tf.id='tfBox';tf.className='card hide';
 tf.innerHTML=`<h3 id="tfT"></h3><div class="row"><select id="tfS" style="width:auto">${TF.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>
-<button id="tfP" class="alt">الآية السابقة</button><button id="tfN" class="alt">الآية التالية</button><button id="tfC" class="alt">نسخ</button><button id="tfSh" class="alt">مشاركة</button><button id="tfX" class="del">إغلاق</button></div>
+<button id="tfP" class="alt">الآية السابقة</button><button id="tfN" class="alt">الآية التالية</button><button id="tfC" class="alt">نسخ</button><button id="tfSh" class="alt">مشاركة</button><button id="tfX" class="alt">رجوع</button></div>
 <div class="atxt" id="tfAy" style="color:var(--au)"></div><div class="mu" id="tfSrc"></div><div class="tx" id="tfTx"></div>`;
 $('quran').appendChild(tf);
-const tfBackdrop=document.createElement('div');tfBackdrop.id='tfBackdrop';document.body.appendChild(tfBackdrop);
-const closeTf=()=>{tf.classList.add('hide');document.body.classList.remove('tfOpen');tfBackdrop.classList.remove('on')};
-tfBackdrop.onclick=closeTf;
 const cur=()=>({s:+document.querySelector('#plist .on')?.dataset.s||0,a:+document.querySelector('#qBox .sel')?.dataset.a||0});
 const plainTxt=h=>new DOMParser().parseFromString(h,'text/html').body.textContent.trim();
 async function loadTf(){
   const {s,a}=cur();if(!s||!a)return toast('اضغط على آية أولًا',1);
+  {const sel0=document.querySelector('#qBox .sel');if(sel0)sel0.after(tf)}
   const id=$('tfS').value,name=TF.find(t=>t[0]===id)[1];
-  $('tfT').textContent=`تفسير الآية ${a} من ${$('sTitle').textContent}`;$('tfAy').textContent=document.querySelector(`#qBox [data-a="${a}"]`)?.textContent.replace(/\s+/g,' ').trim()||'';
-  $('tfSrc').textContent='المصدر: '+name;$('tfTx').textContent='جارٍ التحميل…';tf.classList.remove('hide');tfBackdrop.classList.add('on');document.body.classList.add('tfOpen');
+  $('tfT').textContent=`تفسير الآية ${a} من ${$('sTitle').textContent}`;$('tfAy').textContent=document.querySelector('#qBox .sel')?.firstChild?.textContent.trim()||'';
+  $('tfSrc').textContent='المصدر: '+name;$('tfTx').textContent='جارٍ التحميل…';tf.classList.remove('hide');document.body.classList.add('tfOpen');
   try{const r=await fetch(`https://api.quran.com/api/v4/tafsirs/${id}/by_ayah/${s}:${a}`);if(!r.ok)throw 0;
     const j=await r.json(),t=plainTxt(j.tafsir?.text||'');if(!t)throw 0;$('tfTx').textContent=t;$('tfSrc').textContent='المصدر: '+(j.tafsir.resource_name||name)+' — عبر quran.com'}
   catch(e){
     if(id==='16'){try{const j=await (await fetch(`https://api.alquran.cloud/v1/ayah/${s}:${a}/ar.muyassar`)).json();if(j.data?.text){$('tfTx').textContent=j.data.text;$('tfSrc').textContent='المصدر: التفسير الميسر — عبر alquran.cloud';return}}catch(x){}}
     $('tfTx').textContent='هذا التفسير غير متاح الآن لهذه الآية. جرّب مصدرًا آخر أو تحقق من الاتصال.'}
-  tf.scrollIntoView({behavior:'smooth',block:'start'})}
-tb.onclick=loadTf;$('tfS').onchange=loadTf;$('tfX').textContent='رجوع';$('tfX').onclick=closeTf;
+  tf.scrollIntoView({behavior:'smooth',block:'center'})}
+tb.onclick=loadTf;$('tfS').onchange=loadTf;$('tfX').onclick=()=>{tf.classList.add('hide');document.body.classList.remove('tfOpen')};
 const mv=d=>{const a=+document.querySelector('#qBox .sel')?.dataset.a+d,el=$('qBox').querySelector(`[data-a="${a}"]`);if(!el)return toast('لا توجد آية أخرى في هذا الاتجاه',1);el.click();loadTf()};
 $('tfP').onclick=()=>mv(-1);$('tfN').onclick=()=>mv(1);
 const tfText=()=>`${$('tfAy').textContent}\n\n${$('tfTx').textContent}\n\n(${$('tfSrc').textContent})`;
@@ -1361,17 +1332,17 @@ const wrd=t=>t.split(' ').filter(w=>plainAr(w));
 
 /* ---- شاشة الاختبار الكاملة ---- */
 const ro=document.createElement('div');ro.id='recOv';ro.className='hide';
-ro.innerHTML=`<div class="recC" id="recC"><img src="icon-180.png" alt=""></div><div id="recSt" class="mu"></div><div class="bar" id="recBar"><i id="recPi" style="width:0"></i></div><div class="recTx" id="recTx"></div><div id="recPg" class="quran"></div><div class="row" style="justify-content:center;position:relative;z-index:2"><button id="recResume" class="gold hide">تابع من هنا</button><button id="recStop">إنهاء وتصحيح</button><button id="recCancel" class="alt">إغلاق</button></div><div id="recBot"></div>`;
+ro.innerHTML=`<div class="recC" id="recC"><img src="icon-180.png" alt=""></div><div id="recSt" class="mu"></div><div id="recHeard" class="mu"></div><div class="bar" id="recBar"><i id="recPi" style="width:0"></i></div><div class="recTx" id="recTx"></div><div id="recPg" class="quran"></div><div class="row" style="justify-content:center;position:relative;z-index:2"><button id="recResume" class="gold hide">تابع من هنا</button><button id="recStop">إنهاء وتصحيح</button><button id="recCancel" class="alt">إغلاق</button></div><div id="recBot"></div>`;
 document.body.appendChild(ro);
-let acc='',rcur='',recStop=false,recCancel=false,recT=null,L={},LV=null,tmr=null;
-const talk=()=>{$('recC').classList.add('talk');ro.classList.add('talking');clearTimeout(recT);recT=setTimeout(()=>{$('recC').classList.remove('talk');ro.classList.remove('talking')},1400)};
+let lastVoice=Date.now(),acc='',rcur='',recStop=false,recCancel=false,recT=null,L={},LV=null,tmr=null;
+const talk=()=>{lastVoice=Date.now();$('recC').classList.add('talk');ro.classList.add('talking');clearTimeout(recT);recT=setTimeout(()=>{$('recC').classList.remove('talk');ro.classList.remove('talking')},1400)};
 const recClose=()=>{clearInterval(tmr);if(LV)clearTimeout(LV.rt);ro.classList.add('hide');ro.classList.remove('live','talking','err');$('recC').classList.remove('talk');$('recResume').classList.add('hide');$('recStop').classList.remove('hide');document.body.style.overflow='';if(histOn){histOn=false;history.back()}};
 function beep(){try{if(SFX)sfx.err()}catch(e){}try{navigator.vibrate&&navigator.vibrate([150,60,150])}catch(e){}}
-function startRec(){rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=false;
-  rec.maxAlternatives=8;rec.onspeechstart=talk;rec.onsoundstart=talk;rec.onaudiostart=talk;
-  rec.onresult=e=>{const R=[...e.results],alts=[0,1,2,3,4,5,6,7].map(j=>(acc+' '+R.map(r=>(r[j]||r[0]).transcript).join(' ')).trim());rcur=alts[0];talk();liveText(alts,R[R.length-1].isFinal)};
-  rec.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;recStop=true;const m=ev.error==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون من إعدادات الموقع.':ev.error==='audio-capture'?'لم يتم العثور على ميكروفون يعمل.':ev.error==='network'?'تعذّر الاتصال بخدمة التعرّف على الصوت.':'تعذّر التسجيل، تأكد من إذن الميكروفون.';toast(m,1)};
-  rec.onend=()=>{rec=null;if(!recStop&&!recCancel&&LV&&LV.err==null){acc=rcur;setTimeout(()=>{if(!recStop&&!recCancel&&LV&&LV.err==null&&!ro.classList.contains('hide'))try{startRec()}catch(e){recClose()}},280);return}
+function startRec(){rec=new SR();rec.lang=($('htL')&&$('htL').value)||'ar-SA';rec.interimResults=true;rec.continuous=false;
+  rec.maxAlternatives=5;rec.onspeechstart=talk;rec.onsoundstart=talk;rec.onaudiostart=talk;
+  rec.onresult=e=>{const R=[...e.results],alts=[0,1,2,3,4].map(j=>(acc+' '+R.map(r=>(r[j]||r[0]).transcript).join(' ')).trim());rcur=alts[0];$('recHeard').textContent=rcur.split(' ').slice(-8).join(' ');talk();liveText(alts,R[R.length-1].isFinal)};
+  rec.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;recStop=true;toast('تعذّر التسجيل، تأكد من إذن الميكروفون',1)};
+  rec.onend=()=>{rec=null;if(!recStop&&!recCancel&&LV.err==null){acc=rcur;try{startRec();return}catch(e){}}
     if(LV.err!=null)return;recClose();if(recCancel)return;liveEnd()};
   rec.start()}
 $('recStop').onclick=()=>{recStop=true;if(rec)rec.stop();else{recClose();liveEnd()}};
@@ -1381,8 +1352,8 @@ $('recCancel').onclick=()=>{recCancel=true;recStop=true;const err=LV&&LV.err!=nu
 mk('htest',`<div class="examH"><img src="icon-48.png" alt=""><div><h2 style="margin:0">اختبار الحفظ</h2><div class="mu">اقرأ من حفظك بصوتك، وسنوقفك فورًا عند أي خطأ ونعرض لك الصواب</div></div></div>
 <div class="card hide" id="htDone"></div>
 <div class="card"><h3><span class="stp">١</span> اختر السورة</h3><input id="htSF" placeholder="ابحث عن سورة بالاسم أو الرقم…"><div class="plist" id="htSL"></div><div class="mu" id="htSel" style="margin-top:.5rem">لم تُختر سورة بعد</div></div>
-<div class="card"><h3><span class="stp">٢</span> حدّد نطاق الآيات</h3><div class="grid"><label>من الآية<input id="htF" class="num" inputmode="numeric"></label><label>إلى الآية<input id="htT" class="num" inputmode="numeric"></label></div><div class="mu">اترك الحقلين فارغين لاختبار السورة كاملة.</div></div>
-<div class="card"><h3><span class="stp">٣</span> تعليمات الاختبار</h3><ul class="exRules"><li>تفتح صفحة كاملة بها اسم السورة والاستعاذة والبسملة، وآياتها مخفية وأرقامها ظاهرة.</li><li>ابدأ القراءة بصوتك، وكل كلمة صحيحة تظهر في مكانها.</li><li>عند الخطأ يتوقف الاختبار فورًا وتظهر الكلمة الصحيحة، ثم تتابع من الآية التالية.</li><li>التصحيح تقريبي لتحمّل أخطاء التعرف على الصوت.</li><li>اسمح للمتصفح باستخدام الميكروفون، واستخدم مكانًا هادئًا واقرأ بوضوح وبسرعة معتدلة.</li></ul><button id="htGo">بدء الاختبار</button></div>
+<div class="card"><h3><span class="stp">٢</span> حدّد نطاق الآيات</h3><div class="grid"><label>من الآية<input id="htF" class="num" inputmode="numeric"></label><label>إلى الآية<input id="htT" class="num" inputmode="numeric"></label><label>لهجة التعرف على الصوت<select id="htL"><option value="ar-SA">فصحى (سعودي)</option><option value="ar-EG">مصري</option><option value="ar-QA">قطري</option></select></label></div><div class="mu">اترك الحقلين فارغين لاختبار السورة كاملة.</div></div>
+<div class="card"><h3><span class="stp">٣</span> تعليمات الاختبار</h3><ul class="exRules"><li>تفتح صفحة كاملة بها اسم السورة والاستعاذة والبسملة، وآياتها مخفية وأرقامها ظاهرة.</li><li>ابدأ القراءة بصوتك، وكل كلمة صحيحة تظهر في مكانها.</li><li>عند الخطأ يتوقف الاختبار فورًا وتظهر الكلمة الصحيحة، ثم تتابع من الآية التالية.</li><li>التصحيح تقريبي لتحمّل أخطاء التعرف على الصوت.</li></ul><div class="row"><button id="htGo">بدء الاختبار</button><button id="htMic" class="alt">جرّب المايك</button></div><div class="mu" id="htMicR" style="margin-top:.5rem"></div></div>
 `);
 let HN=0;
 function drawSL(q){const N=NMS();$('htSL').innerHTML=N.map((n,i)=>({n,i:i+1})).filter(x=>!q||x.n.includes(q)||String(x.i)===q).map(x=>`<button data-s="${x.i}" class="${x.i===HN?'on':''}">${ar(x.i)}. ${x.n}</button>`).join('')||'<span class="mu">لا توجد نتيجة</span>';
@@ -1392,7 +1363,10 @@ async function pickS(n){HN=n;drawSL($('htSF').value.trim());$('htSel').textConte
   catch(e){$('htSel').textContent='تعذّر تحميل السورة، تحقق من الاتصال'}}
 $('htSF').oninput=e=>drawSL(e.target.value.trim());
 async function drawHist(){}
-function openHt(){drawSL($('htSF').value.trim());if(!SR){$('htGo').disabled=true;$('htSel').textContent='التسجيل الصوتي غير مدعوم في متصفحك (جرّب كروم على أندرويد).'}drawHist()}
+function openHt(){try{$('htL').value=localStorage.getItem('sk_htl')||'ar-SA'}catch(e){}$('htL').onchange=e=>{try{localStorage.setItem('sk_htl',e.target.value)}catch(x){}};drawSL($('htSF').value.trim());if(!SR){$('htGo').disabled=true;$('htSel').textContent='التسجيل الصوتي غير مدعوم في متصفحك (جرّب كروم على أندرويد).'}drawHist()}
+$('htMic').onclick=()=>{if(!SR)return toast('التسجيل الصوتي غير مدعوم في متصفحك',1);const r=new SR(),o=$('htMicR');r.lang=$('htL').value;r.interimResults=true;o.textContent='تحدّث الآن…';
+  r.onresult=e=>{o.textContent=[...e.results].map(x=>x[0].transcript).join(' ')};r.onerror=()=>{o.textContent='لم يصل صوت، تأكد من إذن الميكروفون'};r.onend=()=>{if(o.textContent==='تحدّث الآن…')o.textContent='لم أسمع شيئًا، اقترب من الميكروفون'};
+  try{r.start()}catch(e){}setTimeout(()=>{try{r.stop()}catch(e){}},9000)};
 $('htGo').onclick=async()=>{if(!HN)return toast('اختر سورة أولًا',1);
   let ay;try{ay=await getSurah(HN)}catch(e){return toast('تعذّر تحميل السورة، تحقق من الاتصال',1)}
   const f=nv('htF')||1,t=nv('htT')||ay.length;if(f<1||t<f||t>ay.length)return toast(`اكتب أرقام آيات بين 1 و${ay.length}`,1);
@@ -1418,7 +1392,7 @@ function startLive(ay,n,f,t){const D=[],E=[],A=[],nm=NMS()[n-1];
   acc='';rcur='';recStop=false;recCancel=false;setTimeout(()=>{if(!ro.classList.contains('hide')&&LV&&LV.err==null&&!rec)try{startRec()}catch(e){recClose()}},SFX?1100:0)}
 const gotN=()=>LV.G.reduce((a,b)=>a+b,0);
 function stat(){const V=LV;if(!V)return;const got=gotN(),s=Math.floor((Date.now()-V.t0)/1000);
-  $('recSt').textContent=`الصفحة ${ar(V.page+1)} من ${ar(V.np)}  •  الكلمات: ${ar(got)} من ${ar(V.E.length)}  •  الوقت: ${ar(String(Math.floor(s/60)).padStart(2,'0'))}:${ar(String(s%60).padStart(2,'0'))}`;$('recPi').style.width=got/V.E.length*100+'%'}
+  $('recSt').textContent=`الصفحة ${ar(V.page+1)} من ${ar(V.np)}  •  الكلمات: ${ar(got)} من ${ar(V.E.length)}  •  الوقت: ${ar(String(Math.floor(s/60)).padStart(2,'0'))}:${ar(String(s%60).padStart(2,'0'))}`;$('recPi').style.width=got/V.E.length*100+'%';if(!V.err&&Date.now()-lastVoice>7000)$('recHeard').textContent='لا أسمع صوتك… اقترب من الميكروفون وارفع صوتك قليلًا'}
 function showPage(k){const V=LV,pg=$('recPg');V.page=k;pg.classList.remove('flipIn','flipOut');pg.classList.add('flipOut');
   setTimeout(()=>{pg.querySelectorAll('.pgx').forEach(d=>d.classList.toggle('act',+d.dataset.pg===k));pg.scrollTop=0;pg.classList.remove('flipOut');pg.classList.add('flipIn');setTimeout(()=>pg.classList.remove('flipIn'),520)},380)}
 function syncPage(i){const V=LV;if(V.PG&&V.PG[i]!==undefined&&V.PG[i]!==V.page)showPage(V.PG[i])}
@@ -1494,7 +1468,7 @@ new MutationObserver(()=>{if(!rd.classList.contains('hide')){rdFill();rd.scrollT
 
 /* ---------- قوائم: اختبار الحفظ + الصيام ---------- */
 [['htest','اختبار الحفظ','M9 12l2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],['fast','تذكير الصيام','M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z']].forEach(p=>{
-  const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(p[2])+p[1];p[0]==='htest'?placeFirst(b,'القرآن الكريم'):place(b,'العبادات');$('tiles').insertAdjacentHTML(p[0]==='htest'?'afterbegin':'beforeend',`<button data-p="${p[0]}">${ic(p[2])}${p[1]}</button>`)});
+  const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(p[2])+p[1];p[0]==='htest'?placeFirst(b,'القرآن والعلم'):place(b,'العبادات');$('tiles').insertAdjacentHTML(p[0]==='htest'?'afterbegin':'beforeend',`<button data-p="${p[0]}">${ic(p[2])}${p[1]}</button>`)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='htest')setTimeout(openHt,0);if(b.dataset.p==='fast')setTimeout(drawFast,0)});
 
 /* ---------- اقتراحات لك (الرئيسية) ---------- */
@@ -1529,15 +1503,14 @@ $$('#sunA [data-sc]').forEach(b=>b.onclick=()=>{let l=+b.dataset.left;const m=+b
 {const b=document.createElement('button');b.dataset.p='sunan';b.innerHTML=ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6')+'السنن والأذكار بعد الصلاة';place(b,'العبادات');
  $('tiles').insertAdjacentHTML('beforeend',`<button data-p="sunan">${ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6')}السنن والأذكار</button>`)}
 
-/* ---------- تنقّل موحّد للموبايل والكمبيوتر: القائمة والرئيسية في الأعلى ---------- */
-$('bnav').innerHTML='';
-const mobileNav=document.createElement('div');mobileNav.id='skTopNav';
-mobileNav.innerHTML=`<button id="skMenuBtn" type="button" aria-label="فتح المزيد" title="المزيد">${ic('M4 6h16M4 12h16M4 18h16')}<span>المزيد</span></button>`;
-$('app').appendChild(mobileNav);
-$('skMenuBtn').onclick=()=>{$('nav').classList.add('open');$('ov').classList.add('on')};
-window.__sakinaPageStack=[];window.__sakinaCurrentPage='dash';
-$('topAv').setAttribute('title','الصورة الشخصية والإعدادات');
-$('ov').onclick=()=>{$('nav').classList.remove('open');$('ov').classList.remove('on')};
+/* ---------- الجوال: الشريط السفلي يظهر عند نهاية الصفحة فقط ---------- */
+$('bnav').innerHTML=`<button data-p="dash">${ic('M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6')}الرئيسية</button><button id="moreB">${ic('M4 6h16M4 12h16M4 18h16')}المزيد</button>`;
+$('moreB').onclick=()=>{$('nav').classList.add('open');$('ov').classList.add('on')};
+const atEnd=()=>{const e=innerHeight+scrollY>=document.documentElement.scrollHeight-70;$('bnav').classList.toggle('show',e);document.body.classList.toggle('atEnd',e)};
+addEventListener('scroll',atEnd,{passive:true});addEventListener('resize',atEnd);
+document.addEventListener('click',e=>{if(e.target.closest('[data-p]'))setTimeout(atEnd,400)});
+new MutationObserver(()=>setTimeout(atEnd,200)).observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+setTimeout(atEnd,500);
 
 /* ---------- ميزات جديدة: أدعية القرآن + تعلّم الوضوء والصلاة + محوّل التاريخ ---------- */
 const DUA=[[2,201],[2,250],[2,286],[3,8],[3,147],[7,23],[14,40],[17,24],[18,10],[20,25],[20,114],[21,87],[23,118],[25,74],[59,10]];
@@ -1608,80 +1581,18 @@ const HDC=document.createElement('div');HDC.className='card';HDC.innerHTML='<div
 
 
 
-/* ---------- إعدادات موسّعة + تحويل حساب الضيف إلى حساب دائم ---------- */
-{
-  const extra=document.createElement('div');
-  extra.id='advancedSettings';
-  extra.innerHTML=`
-  <div class="card"><h3>إعدادات القراءة والقرآن</h3>
-    <div class="grid">
-      <label>القارئ المفضّل<select id="setReciter"><option value="ar.minshawi">محمد صديق المنشاوي</option><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option><option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option><option value="ar.mahermuaiqly">ماهر المعيقلي</option></select></label>
-      <label>خط المصحف<select id="setQFont"><option value="Amiri Quran">أميري قرآن</option><option value="Scheherazade New">شهرزاد</option><option value="Noto Naskh Arabic">نسخ</option></select></label>
-    </div>
-    <label>حجم خط المصحف <span id="setQSizeVal">30</span><input id="setQSize" type="range" min="22" max="54" value="30"></label>
-    <p class="mu">تُطبّق الاختيارات على المصحف مباشرة وتُحفظ في حسابك.</p>
-  </div>
-  <div class="card"><h3>إعدادات التنبيهات</h3>
-    <label class="row"><input id="setNotify" type="checkbox" style="margin:0"> تفعيل تنبيهات الصلاة داخل الموقع</label>
-    <label>نوع التنبيه<select id="setAdMode"><option value="adhan">الأذان</option><option value="beep">نغمة قصيرة</option><option value="silent">رسالة فقط بدون صوت</option></select></label>
-    <label>مستوى الصوت <span id="setVolVal">70%</span><input id="setVol" type="range" min="0" max="1" step=".05" value=".7"></label>
-    <p class="mu">تعمل التنبيهات الصوتية أثناء بقاء الموقع مفتوحًا. التنبيه بعد إغلاق الموقع يحتاج إعداد إشعارات خلفية منفصلًا.</p>
-  </div>
-  <div class="card"><h3>اختصارات سريعة</h3><div class="libG">
-    <button class="lib" data-p="quran"><b>المصحف الشريف</b><small>قراءة واستماع وتفسير</small></button>
-    <button class="lib" data-p="hifz"><b>الحفظ والمراجعة</b><small>متابعة المحفوظ</small></button>
-    <button class="lib" data-p="khatma"><b>خطة الختمة</b><small>تنظيم القراءة</small></button>
-    <button class="lib" data-p="tajweed"><b>أحكام التجويد</b><small>قواعد التلاوة</small></button>
-    <button class="lib" data-p="fav"><b>الآيات المفضلة</b><small>الآيات التي حفظتها</small></button>
-    <button class="lib" data-p="library"><b>المكتبة الإسلامية</b><small>دروس ومراجع</small></button>
-  </div></div>
-  <div class="card" id="guestLinkCard"><h3>حفظ حساب الضيف بشكل دائم</h3>
-    <p class="help">حساب الضيف له معرّف خاص في Firebase، وبياناتك مرتبطة به. أضف بريدًا وكلمة مرور لتحويل الحساب نفسه إلى حساب دائم من غير إنشاء UID جديد، وبذلك يبقى تقدمك وبياناتك مرتبطة بالحساب.</p>
-    <label>البريد الإلكتروني<input id="guestEmail" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr"></label>
-    <label>كلمة مرور جديدة<input id="guestPassword" type="password" autocomplete="new-password" minlength="6" placeholder="6 أحرف على الأقل"></label>
-    <button id="guestLinkBtn" class="gold">تحويل إلى حساب دائم مع الاحتفاظ ببياناتي</button>
-    <p class="mu" id="guestLinkStatus">لا تسجّل الخروج قبل إتمام التحويل، لأن حساب الضيف لا يمكن استعادته تلقائيًا من جهاز آخر.</p>
-  </div>
-  <div class="card"><h3>بياناتك ونسخة احتياطية</h3><p class="mu">نزّل نسخة JSON من بيانات حسابك المحفوظة في قاعدة Firebase. احتفظ بها في مكان آمن.</p><button id="exportMyData" class="alt">تصدير بياناتي</button></div>`;
-  $('settings').appendChild(extra);
-  const bindVal=(id,v)=>{const el=$(id);if(el)el.value=v};
-  const initExtra=async()=>{
-    const user=auth.currentUser;if(!user){$('guestLinkCard').classList.add('hide');return}
-    let profile={};try{const snap=await get(R('profile'));profile=snap.val()||{}}catch(e){}
-    bindVal('setReciter',profile.reciter||$('reciter').value||'ar.minshawi');
-    bindVal('setQFont',profile.qfont||$('qFont').value||'Amiri Quran');
-    bindVal('setQSize',profile.qsize||$('fs').value||30);$('setQSizeVal').textContent=$('setQSize').value;
-    $('setNotify').checked=!!profile.notify;bindVal('setAdMode',profile.adMode||$('adMode').value||'adhan');
-    bindVal('setVol',profile.vol??$('vol').value??.7);$('setVolVal').textContent=Math.round(+$('setVol').value*100)+'%';
-    $('guestLinkCard').classList.toggle('hide',!user.isAnonymous);
-  };
-  const saveQ=async()=>{const rec=$('setReciter').value,font=$('setQFont').value,size=+$('setQSize').value;
-    $('reciter').value=rec;$('qFont').value=font;$('fs').value=size;document.documentElement.style.setProperty('--qfam',`'${font}'`);document.documentElement.style.setProperty('--qf',size+'px');
-    await update(R('profile'),{reciter:rec,qfont:font,qsize:size});$('setQSizeVal').textContent=size;
-  };
-  $('setReciter').onchange=()=>{saveQ();$('reciter').value=$('setReciter').value;if($('reciter').onchange)$('reciter').onchange({target:$('reciter')})};$('setQFont').onchange=saveQ;$('setQSize').oninput=()=>{$('setQSizeVal').textContent=$('setQSize').value;document.documentElement.style.setProperty('--qf',$('setQSize').value+'px')};$('setQSize').onchange=()=>{saveQ();$('fs').value=$('setQSize').value};
-  $('setNotify').onchange=async()=>{$('nOn').checked=$('setNotify').checked;await update(R('profile'),{notify:$('setNotify').checked});if($('setNotify').checked&&'Notification'in window)Notification.requestPermission()};
-  $('setAdMode').onchange=async()=>{$('adMode').value=$('setAdMode').value;await update(R('profile'),{adMode:$('setAdMode').value})};
-  $('setVol').oninput=()=>{$('setVolVal').textContent=Math.round(+$('setVol').value*100)+'%';$('vol').value=$('setVol').value};
-  $('setVol').onchange=async()=>{await update(R('profile'),{vol:+$('setVol').value})};
-  onAuthStateChanged(auth,()=>initExtra());
-  $('guestLinkBtn').onclick=async()=>{
-    const email=$('guestEmail').value.trim(),password=$('guestPassword').value;
-    if(!auth.currentUser?.isAnonymous)return toast('هذا الخيار مخصص لحساب الضيف',1);
-    if(!email||password.length<6)return toast('أدخل بريدًا صحيحًا وكلمة مرور من 6 أحرف على الأقل',1);
-    try{const credential=EmailAuthProvider.credential(email,password);await linkWithCredential(auth.currentUser,credential);await update(R('profile'),{email,isGuest:false,linkedAt:Date.now()});$('guestLinkStatus').textContent='تم تحويل الحساب بنجاح مع الاحتفاظ بمعرّف الحساب وبياناته.';toast('تم حفظ حسابك بشكل دائم')}
-    catch(e){const m=e.code==='auth/email-already-in-use'?'هذا البريد مرتبط بحساب آخر. استخدم بريدًا غير مرتبط.':e.code==='auth/weak-password'?'كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.':e.code==='auth/invalid-email'?'صيغة البريد غير صحيحة.':'تعذّر تحويل الحساب: '+(e.code||'تحقق من الاتصال');toast(m,1)}
-  };
-  $('exportMyData').onclick=async()=>{try{const snap=await get(R());if(!snap.exists())return toast('لا توجد بيانات لتصديرها',1);const blob=new Blob([JSON.stringify(snap.val(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sakina-my-data.json';a.click();URL.revokeObjectURL(url);toast('تم تجهيز نسخة بياناتك')}catch(e){toast('تعذّر تصدير البيانات',1)}};
-  initExtra();
-}
-
 /* ---------- الاسم بجانب الصورة ---------- */
 {const nc=document.createElement('div');nc.className='card';nc.innerHTML='<h3>الاسم</h3><div class="row"><input id="unm" placeholder="اكتب اسمك" maxlength="24" style="flex:1;min-width:160px;margin:0"><button id="unmS">حفظ الاسم</button></div>';$('settings').appendChild(nc);
   const tn=document.createElement('span');tn.id='topNm';$('app').appendChild(tn);
   const setName=v=>{v=(v||'').trim();tn.textContent=v;$('unm').value=v;const h=document.querySelector('.hero h2');if(h)h.textContent=v?'السلام عليكم يا '+v:'السلام عليكم ورحمة الله'};
   $('unmS').onclick=async()=>{const v=$('unm').value.trim();try{await set(R('profile','name'),v||null);setName(v);toast('تم حفظ الاسم')}catch(e){toast('تعذّر الحفظ',1)}};
-  onAuthStateChanged(auth,async u=>{if(!u)return;try{const s=await get(R('profile','name'));if(s.exists())setName(s.val())}catch(e){}})}
+  onAuthStateChanged(auth,async u=>{if(!u)return;try{const s=await get(R('profile','name'));
+    if(s.exists()&&s.val()){setName(s.val())}else{let pn='';try{pn=localStorage.getItem('sk_pend_nm')||''}catch(x){}
+      if(pn){await set(R('profile','name'),pn);setName(pn);try{localStorage.removeItem('sk_pend_nm')}catch(x){}}
+      else{let asked=false;try{asked=!!localStorage.getItem('sk_asked_'+u.uid)}catch(x){}
+        if(!asked){try{localStorage.setItem('sk_asked_'+u.uid,'1')}catch(x){}
+          setTimeout(async()=>{const v=await skAsk('مرحبًا بك في سَكينة\nما اسمك؟ يمكنك كتابته بالحركات، أو تخطّي هذه الخطوة.',{input:'line',ok:'حفظ'});if(v&&v.trim()){try{await set(R('profile','name'),v.trim());setName(v.trim())}catch(e){}}},1500)}}}
+    if(u.isAnonymous)setTimeout(()=>{const m=$('sMail');if(m)m.textContent='ضيف — بياناتك على هذا الجهاز فقط'},1200)}catch(e){}})}
 
 /* ---------- المساجد القريبة ---------- */
 mk('mosque',`<h2>المساجد القريبة</h2><p class="help">اختر نوع المكان وطريقة البحث، وسنفتح لك الخرائط. المدينة والدولة مأخوذتان من إعدادات مواقيت الصلاة.</p>
@@ -1721,14 +1632,10 @@ mk('adab',`<h2>السنن والآداب اليومية</h2><p class="help">آد
 ['عند النوم',['الوضوء قبل النوم','أذكار النوم: آية الكرسي والمعوذات','النوم على الشق الأيمن']]])}`);
 Object.assign(HI,{library:'M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6M8 11h6',siyam:'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z',hajj:'M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8',adab:'M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z',mosque:'M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10zM12 8v3'});
 /* المكتبة الإسلامية: مدخل يجمع كل شيء */
-const LIB=[['learnIslam','تعلّم الإسلام','مسارات ودروس ومراجعة'],['pillars','أركان الإسلام والإيمان','العقيدة والأركان'],['learn','الوضوء والصلاة','خطوات عملية'],['sunan','السنن الراتبة والأذكار بعد الصلاة','لكل صلاة'],['adab','السنن والآداب اليومية','من هدي النبي ﷺ'],['siyam','أحكام الصيام وآدابه','فضل ومفطرات وسنن'],['hajj','الحج والعمرة','الخطوات العامة'],['tajweed','أحكام التجويد','لتحسين التلاوة'],['asma','أسماء الله الحسنى','٩٩ اسمًا'],['duas','أدعية من القرآن','بنصها من المصحف'],['adhkar','الأذكار والأدعية','حصن المسلم بالصوت'],['hadith','الأربعون النووية','مع الاستماع'],['events','المناسبات الإسلامية','كم يوم فاضل'],['fast','تذكير الصيام','أيام الصيام المستحبة'],['mosque','المساجد القريبة','على الخرائط']];
+const LIB=[['pillars','أركان الإسلام والإيمان','العقيدة والأركان'],['learn','الوضوء والصلاة','خطوات عملية'],['sunan','السنن الراتبة والأذكار بعد الصلاة','لكل صلاة'],['adab','السنن والآداب اليومية','من هدي النبي ﷺ'],['siyam','أحكام الصيام وآدابه','فضل ومفطرات وسنن'],['hajj','الحج والعمرة','الخطوات العامة'],['tajweed','أحكام التجويد','لتحسين التلاوة'],['asma','أسماء الله الحسنى','٩٩ اسمًا'],['duas','أدعية من القرآن','بنصها من المصحف'],['adhkar','الأذكار والأدعية','حصن المسلم بالصوت'],['hadith','الأربعون النووية','مع الاستماع'],['events','المناسبات الإسلامية','كم يوم فاضل'],['fast','تذكير الصيام','أيام الصيام المستحبة'],['mosque','المساجد القريبة','على الخرائط']];
 mk('library',`<h2>المكتبة الإسلامية</h2><p class="help">كل ما يحتاجه المسلم في مكان واحد: العقيدة والعبادات والقرآن والأذكار والمناسبات.</p><div class="libG">${LIB.map(x=>`<button class="lib" data-p="${x[0]}">${ic(HI[x[0]]||HI.library)}<b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>`);
-mk('learnIslam',`<h2>تعلَّم الإسلام</h2><p class="help">مساحة تعلُّم مرتبة على هيئة دروس قصيرة. اقرأ الموضوع، ثم راجع خلاصة الدرس وأسئلته.</p><div class="card"><h3>المسار الأول: أساسيات الإسلام</h3><div class="libG"><button class="lib" data-lesson="faith"><b>العقيدة والإيمان</b><small>معنى الإيمان وأركانه</small></button><button class="lib" data-lesson="pillars"><b>أركان الإسلام</b><small>الشهادتان والصلاة والزكاة والصوم والحج</small></button><button class="lib" data-lesson="worship"><b>العبادات اليومية</b><small>الطهارة والصلاة والذكر</small></button><button class="lib" data-lesson="quran"><b>القرآن الكريم</b><small>آداب التلاوة والتدبر</small></button></div></div><div id="learnLesson" class="card"><h3>ابدأ من هنا</h3><p>اختر موضوعًا من المسارات لعرض الدرس وخلاصته وأسئلة المراجعة.</p></div>`);
-Object.assign(HI,{learnIslam:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4'});
-const LESSONS={faith:['العقيدة والإيمان','الإيمان في الإسلام تصديق القلب وإقرار اللسان وعمل الجوارح، وأركانه ستة: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره.','تعلّم معنى التوحيد، وتعرّف أسماء الله وصفاته من القرآن والسنة الصحيحة.',['ما أركان الإيمان؟','ما معنى الإيمان بالله؟']],pillars:['أركان الإسلام','بُني الإسلام على خمس: شهادة أن لا إله إلا الله وأن محمدًا رسول الله، وإقام الصلاة، وإيتاء الزكاة، وصوم رمضان، وحج البيت لمن استطاع إليه سبيلًا.','هذه الأركان هي أساس الأعمال الظاهرة في الإسلام، وتُؤدّى وفق ما جاء في القرآن والسنة.',['كم عدد أركان الإسلام؟','ما الركن المرتبط بشهر رمضان؟']],worship:['العبادات اليومية','من أهم العبادات اليومية الطهارة والصلاة والمحافظة على الأذكار وقراءة القرآن والإحسان إلى الناس.','ابدأ بتعلّم الوضوء الصحيح، ثم تعلّم صفة الصلاة وأوقاتها وأركانها وواجباتها من مصدر موثوق.',['ما العبادة التي تتكرر خمس مرات كل يوم؟','بماذا يبدأ المسلم الوضوء؟']],quran:['القرآن الكريم','القرآن كلام الله تعالى، أنزله على نبيه محمد ﷺ هدايةً للناس. ومن آداب تلاوته الإخلاص والتدبر والإنصات وتحسين القراءة دون تكلف.','اجعل لك وردًا ثابتًا، واقرأ تفسيرًا موثوقًا لما يشكل عليك، وتعلّم التجويد بالتلقي عن قارئ متقن.',['ما المقصود بالتدبر؟','كيف تتعلم التجويد عمليًا؟']]};
-$('learnIslam').querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{const L=LESSONS[b.dataset.lesson];$('learnLesson').innerHTML=`<h3>${L[0]}</h3><p class="atxt">${L[1]}</p><div class="help"><b>خلاصة الدرس</b><br>${L[2]}</div><h3>راجع فهمك</h3><ol>${L[3].map(q=>`<li>${q}</li>`).join('')}</ol>`;$('learnLesson').scrollIntoView({behavior:'smooth',block:'center'})});
 ['library','siyam','hajj','adab','mosque'].forEach(id=>{const h=document.querySelector('#'+id+' h2');if(h&&!h.querySelector('.ic'))h.insertAdjacentHTML('afterbegin',ic(HI[id]))});
-[['library','المكتبة الإسلامية'],['learnIslam','تعلّم الإسلام'],['siyam','أحكام الصيام'],['hajj','الحج والعمرة'],['adab','السنن والآداب']].forEach(p=>{
+[['library','المكتبة الإسلامية'],['siyam','أحكام الصيام'],['hajj','الحج والعمرة'],['adab','السنن والآداب']].forEach(p=>{
   const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=ic(HI[p[0]])+p[1];$('out').before(b);$('tiles').insertAdjacentHTML('beforeend',`<button data-p="${p[0]}">${ic(HI[p[0]])}${p[1]}</button>`)});
 /* توسيع أحكام التجويد */
 document.querySelector('#tajweed').insertAdjacentHTML('beforeend',[
@@ -1859,11 +1766,37 @@ Object.assign(HI,{loop:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 1
   const add=(g,ids)=>{if(!g)return;ids.forEach(id=>{const b=B[id];if(b)lastOf(g).after(b)})};
   const acc=grp('حساب'),lib=document.createElement('div');lib.className='grp';lib.textContent='المكتبة الإسلامية';(acc||out).before(lib);
   add(grp('الرئيسي'),['events','conv']);
-  add(grp('القرآن'),['hifz','htest','hifzmap','wird','khatma','tajweed','fadail','loop','duas','duasn','asma','ruqya']);
+  add(grp('القرآن'),['tajweed','duas','asma','fadail','loop','hifzmap','duasn','ruqya']);
   add(grp('العبادات'),['ptrack','tasbih','qibla','mosque','fast','sunan','learn','jumua','eid','zakat','adab']);
-  add(lib,['library','learnIslam','pillars','siyam','hajj','seerah','anbiya','months','quiz']);
+  add(lib,['library','pillars','siyam','hajj','seerah','anbiya','months','quiz']);
   const seen=new Set();[...$('tiles').querySelectorAll('button')].forEach(b=>{if(seen.has(b.dataset.p))b.remove();else seen.add(b.dataset.p)})})();
 
+/* ---------- شريط علوي للجوال: المزيد + الرجوع للرئيسية ---------- */
+{const tbm=document.createElement('button');tbm.id='tbMenu';tbm.setAttribute('aria-label','المزيد');tbm.innerHTML=ic('M4 6h16M4 12h16M4 18h16');
+  const tbb=document.createElement('button');tbb.id='tbBack';tbb.setAttribute('aria-label','الرئيسية');tbb.dataset.p='dash';tbb.innerHTML=ic('M5 12h14M13 6l6 6-6 6');
+  $('app').append(tbm,tbb);tbm.onclick=()=>{$('nav').classList.add('open');$('ov').classList.add('on')};
+  const upd=()=>{const p=document.querySelector('main .pg:not(.hide)');tbb.classList.toggle('hid',!p||p.id==='dash')};
+  document.addEventListener('click',e=>{if(e.target.closest('[data-p]'))setTimeout(upd,450)});new MutationObserver(upd).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});upd()}
+
+/* ---------- رحلة تعلّم الإسلام ---------- */
+const STU=[['١. العقيدة والأركان',[['pillars','أركان الإسلام والإيمان'],['asma','أسماء الله الحسنى'],['anbiya','الأنبياء في القرآن']]],['٢. العبادات',[['learn','الوضوء والصلاة'],['sunan','السنن والأذكار بعد الصلاة'],['siyam','أحكام الصيام'],['zakat','الزكاة والصدقة'],['hajj','الحج والعمرة']]],['٣. القرآن الكريم',[['tajweed','أحكام التجويد'],['fadail','فضائل السور والآيات'],['duas','أدعية من القرآن']]],['٤. السيرة والتاريخ',[['seerah','السيرة والخلفاء الراشدون'],['months','الأشهر الهجرية'],['hadith','الأربعون النووية']]],['٥. الأذكار والآداب',[['adhkar','الأذكار والأدعية'],['duasn','أدعية من السنة'],['adab','السنن والآداب اليومية'],['ruqya','الرقية الشرعية']]]];
+mk('study',`<h2>رحلة تعلّم الإسلام</h2><p class="help">مسار منظّم كأنك تذاكر: افتح كل درس واقرأه، ثم علّم عليه «تم». وفي النهاية اختبر نفسك في المسابقة الإسلامية.</p>
+<div class="card"><div class="mu">تقدّمك</div><div class="big" id="stP">٠٪</div><div class="bar" style="margin-top:.4rem"><i id="stB" style="width:0"></i></div></div><div id="stL"></div><button class="gold" data-p="quiz">اختبر نفسك</button>`);
+let SD={};
+function paintSt(){const all=STU.flatMap(u=>u[1]),n=all.filter(l=>SD[l[0]]).length;$('stP').textContent=ar(Math.round(n/all.length*100))+'٪ ('+ar(n)+' من '+ar(all.length)+')';$('stB').style.width=n/all.length*100+'%';
+  $('stL').innerHTML=STU.map(u=>`<div class="card"><h3>${u[0]}</h3>${u[1].map(l=>`<div class="row" style="justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--bd)"><button class="alt" data-p="${l[0]}" style="flex:1;text-align:right">${l[1]}</button><label class="row" style="margin:0"><input type="checkbox" data-st="${l[0]}" style="margin:0" ${SD[l[0]]?'checked':''}> تم</label></div>`).join('')}</div>`).join('');
+  $$('#stL [data-st]').forEach(c=>c.onchange=async()=>{SD[c.dataset.st]=c.checked;try{await set(R('studyDone',c.dataset.st),c.checked?true:null)}catch(e){toast('تعذّر الحفظ',1)}paintSt()})}
+async function drawSt(){try{SD=(await get(R('studyDone'))).val()||{}}catch(e){SD={}}paintSt()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-p="study"]'))setTimeout(drawSt,0)});
+HI.study='M3 7l9-4 9 4-9 4zM7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5M21 7v6';
+{const h=document.querySelector('#study h2');h&&h.insertAdjacentHTML('afterbegin',ic(HI.study));
+  const b=document.createElement('button');b.dataset.p='study';b.innerHTML=ic(HI.study)+'رحلة تعلّم الإسلام';
+  const g=[...$('nav').querySelectorAll('.grp')].find(x=>x.textContent.includes('المكتبة'));g?g.after(b):$('out').before(b);
+  $('tiles').insertAdjacentHTML('beforeend',`<button data-p="study">${ic(HI.study)}رحلة تعلّم الإسلام</button>`);
+  document.querySelector('.libG').insertAdjacentHTML('afterbegin',`<button class="lib" data-p="study">${ic(HI.study)}<b>رحلة تعلّم الإسلام</b><small>مسار منظّم للدراسة</small></button>`)}
+
+/* ---------- إزالة أي تكرار في القائمة ---------- */
+{const seenN=new Set();$('nav').querySelectorAll('button[data-p]').forEach(b=>{if(seenN.has(b.dataset.p))b.remove();else seenN.add(b.dataset.p)})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='sched')setTimeout(loadSch,0);if(b.dataset.p==='dash')setTimeout(loadDash,0)});
 </script>
 </body>
