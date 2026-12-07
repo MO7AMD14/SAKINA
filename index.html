@@ -291,6 +291,12 @@ h2 .ic{width:28px;height:28px;color:var(--au);vertical-align:-5px;margin-inline-
  #bnav{display:none!important}
 }
 nav>*{flex-shrink:0!important}nav button{min-height:44px}
+#tbBack{display:none!important}
+#out{display:none!important}
+#out2{flex:1 1 100%;min-height:50px;font-size:1.05rem}
+body{font-size:1.0625rem!important}
+@media(max-width:800px){body{font-size:.9375rem!important}}
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -1697,7 +1703,7 @@ NP.forEach(p=>{const h=document.querySelector('#'+p[0]+' h2');if(h)h.insertAdjac
   document.querySelector('.libG').insertAdjacentHTML('beforeend',`<button class="lib" data-p="${p[0]}">${ic(HI[p[0]])}<b>${p[1]}</b><small>${p[2]}</small></button>`)});
 
 /* ---------- حركة طبيعية: تموّج الأزرار ---------- */
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||b.id==='tsBtn'||b.closest('.rdBar'))return;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||b.id==='tsBtn'||b.dataset.p||b.closest('.rdBar,nav,.tiles,.libG,.plist,.pcal,.hm,#abar,#bnav,#tbMenu'))return;
   const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),x=document.createElement('span');x.className='rip';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
   if(getComputedStyle(b).position==='static')b.style.position='relative';if(!b.closest('nav'))b.style.overflow='hidden';b.appendChild(x);setTimeout(()=>x.remove(),600)},true);
 
@@ -1798,6 +1804,15 @@ HI.study='M3 7l9-4 9 4-9 4zM7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5M21 7v6';
 
 /* ---------- إزالة أي تكرار في القائمة ---------- */
 {const seenN=new Set();$('nav').querySelectorAll('button[data-p]').forEach(b=>{if(seenN.has(b.dataset.p))b.remove();else seenN.add(b.dataset.p)})}
+/* ---------- الإعدادات: تخصيص الموقع + تسجيل الخروج في الأعلى ---------- */
+{const c=document.createElement('div');c.className='card';c.innerHTML='<h3>تخصيص الموقع</h3><label>حجم النص<select id="tsz"><option value="90">صغير</option><option value="100">عادي</option><option value="112">كبير</option><option value="125">كبير جدًا</option></select></label><label class="row" style="margin:.3rem 0 .8rem"><input type="checkbox" id="rmo" style="margin:0"> تقليل الحركة والتأثيرات</label><button id="rstP" class="alt">إعادة ضبط تفضيلات هذا الجهاز</button>';$('settings').appendChild(c);
+  let sz='100',rm='0';try{sz=localStorage.getItem('sk_tsz')||'100';rm=localStorage.getItem('sk_rm')||'0'}catch(e){}
+  const ap=()=>{document.documentElement.style.fontSize=sz+'%';document.documentElement.classList.toggle('rm',rm==='1')};ap();$('tsz').value=sz;$('rmo').checked=rm==='1';
+  $('tsz').onchange=e=>{sz=e.target.value;try{localStorage.setItem('sk_tsz',sz)}catch(x){}ap()};
+  $('rmo').onchange=e=>{rm=e.target.checked?'1':'0';try{localStorage.setItem('sk_rm',rm)}catch(x){}ap()};
+  $('rstP').onclick=async()=>{if(!await skConfirm('إعادة ضبط تفضيلات هذا الجهاز (الخط والأصوات وغيرها)؟ لن تتأثر بياناتك المحفوظة في حسابك.'))return;try{Object.keys(localStorage).filter(k=>k.startsWith('sk_')&&k!=='sk_theme'&&!k.startsWith('sk_asked_')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+  const acc=[...$('settings').querySelectorAll('.card')].find(x=>x.querySelector('#out2'));if(acc)$('settings').querySelector('h2').after(acc)}
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='sched')setTimeout(loadSch,0);if(b.dataset.p==='dash')setTimeout(loadDash,0)});
 </script>
 </body>
